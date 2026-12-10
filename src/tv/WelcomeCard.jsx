@@ -1,4 +1,4 @@
-import { displayName } from '../lib/guest';
+import { displayName, originLine } from '../lib/guest';
 // Kartu sambutan di layar TV, gaya berbeda per kategori tamu.
 export const STYLES = {
   gold: 'Emas mewah (VIP)',
@@ -13,6 +13,7 @@ export default function WelcomeCard({ guest, pax, category, preview = false }) {
   const c = { ...DEFAULT_CAT, ...(category || {}) };
   const style = c.style || 'classic';
   const name = displayName(guest);
+  const origin = originLine(guest);
   const nameSize = preview ? 'text-3xl' : name.length > 28 ? 'text-[5.5vw]' : name.length > 18 ? 'text-[7vw]' : 'text-[8.5vw]';
 
   const bg = {
@@ -50,6 +51,11 @@ export default function WelcomeCard({ guest, pax, category, preview = false }) {
         >
           {name}
         </h1>
+        {origin && (
+          <p className={`mt-[1vw] font-semibold ${preview ? 'mt-2 text-sm' : 'text-[2.6vw]'} ${style === 'gold' ? 'text-yellow-100' : 'text-white/90'}`}>
+            Dari {origin}
+          </p>
+        )}
         <div className={`mt-[2vw] flex items-center justify-center gap-[1vw] ${preview ? 'mt-3 gap-2' : ''}`}>
           <span
             className={`rounded-full font-bold uppercase tracking-widest ${preview ? 'px-3 py-1 text-[10px]' : 'px-[1.6vw] py-[0.5vw] text-[1.3vw]'}`}

@@ -6,6 +6,8 @@ export function greetingFor(g) {
   return gr;
 }
 
+export const originLine = (g) => (g?.organization || '').trim();
+
 export function displayName(g) {
   const gr = greetingFor(g);
   return gr ? `${gr} ${g.name}` : g?.name || '';

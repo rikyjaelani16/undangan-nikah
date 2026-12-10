@@ -176,7 +176,7 @@ function Tv() {
             {recent.slice(0, 6).map((r) => (
               <span key={r.id} className="flex items-center gap-[0.5vw] rounded-full bg-black/60 px-[1vw] py-[0.4vw] text-[1vw] backdrop-blur">
                 <span className="h-[0.6vw] w-[0.6vw] rounded-full" style={{ backgroundColor: r.guest.category?.color || '#fff' }} />
-                {r.guest.name}
+                {r.guest.name}{r.guest.organization ? ` · ${r.guest.organization}` : ''}
               </span>
             ))}
           </div>

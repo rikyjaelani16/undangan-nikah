@@ -14,20 +14,21 @@ function seed() {
   const categories = DEFAULT_CATEGORIES.map((c) => ({ ...c, id: uid(), created_at: now() }));
   const cat = (slug) => categories.find((c) => c.slug === slug).id;
   const sample = [
-    ['H. Ahmad Fauzi', 'Bapak', '081234567801', 'vip', 2],
-    ['Siti Rahmawati', 'Ibu', '081234567802', 'vip', 2],
+    ['H. Ahmad Fauzi', 'Bapak', '081234567801', 'vip', 2, 'PT TMMIN'],
+    ['Siti Rahmawati', 'Ibu', '081234567802', 'vip', 2, 'Dinas Pendidikan'],
     ['Darto & Keluarga', 'Om', '081234567803', 'keluarga', 4],
     ['Rina Marlina', 'Tante', '081234567804', 'keluarga', 2],
-    ['Budi Santoso', 'Kak', '081234567805', 'teman', 2],
+    ['Budi Santoso', 'Kak', '081234567805', 'teman', 2, 'Teman kuliah'],
     ['Dewi Lestari', 'Kak', '081234567806', 'teman', 1],
     ['Rizky Pratama', 'Mas', '081234567807', 'umum', 2],
   ];
-  const guests = sample.map(([name, greeting, phone, slug, max_pax]) => ({
+  const guests = sample.map(([name, greeting, phone, slug, max_pax, organization = '']) => ({
     id: uid(),
     code: makeCode(),
     name,
     greeting,
     phone,
+    organization,
     category_id: cat(slug),
     max_pax,
     notes: '',

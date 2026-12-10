@@ -126,7 +126,7 @@ export default function Scanner() {
   const matches = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (s.length < 2) return [];
-    return guests.filter((g) => `${g.name} ${g.code} ${g.phone || ''}`.toLowerCase().includes(s)).slice(0, 8);
+    return guests.filter((g) => `${g.name} ${g.organization || ''} ${g.code} ${g.phone || ''}`.toLowerCase().includes(s)).slice(0, 8);
   }, [q, guests]);
   const checkedCount = guests.filter((g) => g.checked_in_at).length;
 

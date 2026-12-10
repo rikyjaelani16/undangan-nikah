@@ -43,6 +43,7 @@ create table if not exists public.guests (
   name text not null,
   greeting text,                               -- Bapak / Ibu / Kak ...
   phone text,
+  organization text,                           -- instansi / asal, mis. PT TMMIN
   category_id uuid references public.categories(id) on delete set null,
   max_pax int not null default 2,
   notes text,
@@ -59,6 +60,7 @@ create table if not exists public.guests (
   wa_attempts int not null default 0,
   created_at timestamptz not null default now()
 );
+alter table public.guests add column if not exists organization text;  -- untuk database yang dibuat dari versi lama
 create index if not exists guests_category_idx on public.guests(category_id);
 
 -- ---------- UCAPAN ----------

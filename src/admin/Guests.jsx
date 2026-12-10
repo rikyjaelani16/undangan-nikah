@@ -8,7 +8,7 @@ import { normalizePhone } from '../lib/phone';
 import { CategoryChip, Modal, QrImage, Spinner, copyText, useToast } from '../ui';
 import { formatDateTime } from '../hooks';
 
-const EMPTY = { name: '', greeting: '', phone: '', category_id: '', max_pax: 2, notes: '' };
+const EMPTY = { name: '', greeting: '', organization: '', phone: '', category_id: '', max_pax: 2, notes: '' };
 
 export const RSVP_LABEL = {
   pending: ['Belum jawab', 'bg-white/10 text-white/70'],
@@ -34,7 +34,7 @@ function GuestForm({ initial, categories, onSave, onClose }) {
     e.preventDefault();
     setBusy(true);
     try {
-      await onSave({ ...g, max_pax: Number(g.max_pax) || 1, category_id: g.category_id || null, phone: g.phone?.trim() || null });
+      await onSave({ ...g, organization: g.organization?.trim() || null, max_pax: Number(g.max_pax) || 1, category_id: g.category_id || null, phone: g.phone?.trim() || null });
       onClose();
     } finally {
       setBusy(false);
@@ -56,6 +56,10 @@ function GuestForm({ initial, categories, onSave, onClose }) {
           <label className="label">Nama tamu *</label>
           <input className="input" value={g.name} onChange={set('name')} required autoFocus />
         </div>
+      </div>
+      <div>
+        <label className="label">Instansi / asal (tampil di TV: &quot;Dari …&quot;)</label>
+        <input className="input" value={g.organization || ''} onChange={set('organization')} placeholder="PT TMMIN" />
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
@@ -148,6 +152,7 @@ function ImportPanel({ categories, onDone }) {
     .map((r) => ({
       name: pick(r, ['nama', 'name', 'nama tamu']),
       greeting: pick(r, ['sapaan', 'greeting', 'panggilan']),
+      organization: pick(r, ['instansi', 'asal', 'perusahaan', 'organisasi', 'organization', 'company']),
       phone: pick(r, ['no_wa', 'no wa', 'wa', 'whatsapp', 'telepon', 'hp', 'phone', 'no hp', 'nomor']),
       category: pick(r, ['kategori', 'category', 'grup', 'group']),
       max_pax: Number(pick(r, ['max_tamu', 'maks', 'pax', 'jumlah', 'max_pax'])) || 2,
@@ -176,6 +181,7 @@ function ImportPanel({ categories, onDone }) {
         parsed.map((r) => ({
           name: r.name,
           greeting: r.greeting || null,
+          organization: r.organization || null,
           phone: r.phone || null,
           category_id: map.get(r.category.trim().toLowerCase()) || null,
           max_pax: r.max_pax,
@@ -191,11 +197,11 @@ function ImportPanel({ categories, onDone }) {
     }
   };
 
-  const template = 'nama,sapaan,no_wa,kategori,max_tamu,catatan\nBudi Santoso,Kak,081234567890,Teman,2,\nH. Ahmad,Bapak,081298765432,VIP,2,meja 1';
+  const template = 'nama,sapaan,instansi,no_wa,kategori,max_tamu,catatan\nBudi Santoso,Kak,,081234567890,Teman,2,\nAgung Satriyo,Bapak,PT TMMIN,081298765432,VIP,2,meja 1';
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted">
-        Tempel dari Excel/Google Sheets atau unggah file CSV. Kolom yang dikenali: <b>nama</b>, sapaan, no_wa, kategori, max_tamu, catatan. Kategori yang belum ada akan dibuat otomatis.
+        Tempel dari Excel/Google Sheets atau unggah file CSV. Kolom yang dikenali: <b>nama</b>, sapaan, instansi, no_wa, kategori, max_tamu, catatan. Kategori yang belum ada akan dibuat otomatis.
       </p>
       <div className="flex flex-wrap gap-2">
         <input type="file" accept=".csv,.txt" onChange={onFile} className="text-xs" />
@@ -239,7 +245,7 @@ export default function Guests() {
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     return (guests || []).filter((g) => {
-      if (s && !`${g.name} ${g.phone || ''} ${g.code} ${g.notes || ''}`.toLowerCase().includes(s)) return false;
+      if (s && !`${g.name} ${g.organization || ''} ${g.phone || ''} ${g.code} ${g.notes || ''}`.toLowerCase().includes(s)) return false;
       if (fCat === '_none' ? g.category_id : fCat && g.category_id !== fCat) return false;
       switch (fStatus) {
         case 'yes':
@@ -302,6 +308,7 @@ export default function Guests() {
     const cols = [
       { label: 'nama', get: (g) => g.name },
       { label: 'sapaan', get: (g) => g.greeting },
+      { label: 'instansi', get: (g) => g.organization },
       { label: 'no_wa', get: (g) => g.phone },
       { label: 'kategori', get: (g) => catById[g.category_id]?.name },
       { label: 'max_tamu', get: (g) => g.max_pax },
@@ -414,7 +421,7 @@ export default function Guests() {
                   {g.name}
                 </p>
                 <p className="font-mono text-[11px] text-muted">
-                  {g.code} · maks {g.max_pax} org {g.notes ? `· ${g.notes}` : ''}
+                  {g.organization ? `${g.organization} · ` : ''}{g.code} · maks {g.max_pax} org {g.notes ? `· ${g.notes}` : ''}
                 </p>
               </div>
               <div className="col-start-2 md:col-start-auto">

@@ -50,6 +50,7 @@ export function CheckinResult({ result, onChanged }) {
       <p className="mt-2 text-2xl font-extrabold leading-7">
         {displayName(g)}
       </p>
+      {g.organization && <p className="text-sm text-white/80">Dari {g.organization}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <CategoryChip category={g.category} />
         <span className={`chip ${RSVP_LABEL[g.rsvp_status]?.[1] || ''}`}>RSVP: {RSVP_LABEL[g.rsvp_status]?.[0]}</span>

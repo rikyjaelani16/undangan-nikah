@@ -13,7 +13,7 @@ function check({ data, error }) {
 }
 
 const GUEST_COLS =
-  'id, code, name, greeting, phone, category_id, max_pax, notes, opened_at, open_count, rsvp_status, rsvp_pax, rsvp_message, rsvp_at, checked_in_at, checked_in_pax, wa_status, wa_sent_at, wa_attempts, created_at';
+  'id, code, name, greeting, phone, organization, category_id, max_pax, notes, opened_at, open_count, rsvp_status, rsvp_pax, rsvp_message, rsvp_at, checked_in_at, checked_in_pax, wa_status, wa_sent_at, wa_attempts, created_at';
 
 async function getSetting(key) {
   const row = check(await supabase.from('app_settings').select('value').eq('key', key).maybeSingle());

@@ -90,7 +90,7 @@ function CategoryForm({ initial, onSave, onClose, onDelete }) {
       <div className="space-y-3">
         <p className="label">Pratinjau layar TV</p>
         <div className="aspect-video">
-          <WelcomeCard preview guest={{ name: 'Nama Tamu', greeting: 'Bapak' }} pax={2} category={c} />
+          <WelcomeCard preview guest={{ name: 'Nama Tamu', greeting: 'Bapak', organization: 'PT Contoh' }} pax={2} category={c} />
         </div>
         <p className="text-xs text-muted">
           TV khusus kategori ini: <code className="rounded bg-white/10 px-1">/tv?cat={c.slug || 'kode'}</code>
