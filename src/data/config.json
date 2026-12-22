@@ -1,0 +1,132 @@
+{
+  "tema": "bunga",
+  "foto_doodle_sampul": "",
+  "foto_doodle_utama": "",
+  "mempelai": {
+    "wanita": {
+      "panggilan": "Wanita",
+      "nama": "Nama Wanita",
+      "foto": "",
+      "bapak": "Nama Bapak",
+      "ibu": "Nama Ibu",
+      "anak_ke": "Putri pertama",
+      "instagram": ""
+    },
+    "pria": {
+      "panggilan": "Pria",
+      "nama": "Nama Pria",
+      "foto": "",
+      "bapak": "Nama Bapak",
+      "ibu": "Nama Ibu",
+      "anak_ke": "Putra pertama",
+      "instagram": ""
+    }
+  },
+  "tanggal": "2025-04-20",
+  "foto_sampul": "/images/thumbnail.webp",
+  "musik_url": "/audio/YTDown.com_YouTube_KAMU-YANG-KU-TUNGGU-Rossa-ft-Afgan-Lyric_Media_ibA0QE9epnc_008_128k.mp3",
+  "pembuka": {
+    "salam": "Assalamu’alaikum Warahmatullahi Wabarakatuh",
+    "ayat": "Segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat kebesaran Allah.",
+    "sumber": "QS. Az-Zariyat: 49"
+  },
+  "sambutan": [
+    "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di hari pernikahan kami.",
+    "Terima kasih atas doa, dukungan, dan kebahagiaan yang selalu menemani perjalanan kami."
+  ],
+  "cerita": [
+    {
+      "judul": "Awal Cerita",
+      "isi": "Kami mulai dari langkah awal yang sederhana, namun penuh makna dan harapan.",
+      "foto": "",
+      "waktu": "Bulan, Tahun"
+    },
+    {
+      "judul": "Tumbuh Bersama",
+      "isi": "Setiap hari membawa cerita baru, rasa yang lebih dalam, dan kehangatan yang semakin kuat.",
+      "foto": "",
+      "waktu": "Bulan, Tahun"
+    },
+    {
+      "judul": "Memilih Selamanya",
+      "isi": "Pada saat yang tepat, kami memutuskan untuk melangkah maju bersama dalam satu komitmen.",
+      "foto": "",
+      "waktu": "Bulan, Tahun"
+    },
+    {
+      "judul": "Babak Baru",
+      "isi": "Hari yang kami nantikan akhirnya datang, dan kami siap menulis babak baru bersama.",
+      "foto": "",
+      "waktu": "Bulan, Tahun"
+    }
+  ],
+  "acara": [
+    {
+      "nama": "Akad Nikah",
+      "tanggal": "2025-04-20",
+      "mulai": "08:00",
+      "selesai": "10:00"
+    },
+    {
+      "nama": "Resepsi",
+      "tanggal": "2025-04-20",
+      "mulai": "11:00",
+      "selesai": "14:00"
+    }
+  ],
+  "zona_waktu": {
+    "label": "WIB",
+    "offset": "+07:00"
+  },
+  "lokasi": {
+    "nama": "Mbak Hasiri",
+    "alamat": "Bekasi, Indonesia",
+    "maps_url": "https://maps.app.goo.gl/CMA4urZ4bbFhvDoA8",
+    "maps_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.2186564568997!2d105.75484540000001!3d-1.6225196000000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e23ad5f50173607%3A0xd1ca675aab4741c9!2sMbak%20Hasiri!5e0!3m2!1sen!2sid!4v1744121209620!5m2!1sen!2sid"
+  },
+  "galeri": [
+    "/images/thumbnail.webp",
+    "",
+    ""
+  ],
+  "hadiah": {
+    "pesan": "Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin berbagi tanda kasih, dapat melalui rekening berikut.",
+    "rekening": [
+      {
+        "bank": "BCA",
+        "nomor": "1234567890",
+        "atas_nama": "Nama Penerima"
+      }
+    ],
+    "kado": {
+      "penerima": "Nama Penerima",
+      "alamat": "Alamat lengkap untuk pengiriman kado"
+    }
+  },
+  "tampilkan": {
+    "sambutan": true,
+    "mempelai": true,
+    "cerita": true,
+    "acara": true,
+    "galeri": true,
+    "hadiah": true,
+    "ucapan": true,
+    "kutipan": true,
+    "hitung_mundur": true,
+    "busana": true,
+    "turut_mengundang": true
+  },
+  "busana": {
+    "keterangan": "Kami akan senang bila Anda berkenan mengenakan busana bernuansa berikut.",
+    "warna": [
+      "#3E4A38",
+      "#B25F3A",
+      "#D9CFBE",
+      "#F7F3EC"
+    ]
+  },
+  "turut_mengundang": [
+    "Keluarga Besar Bapak Nama",
+    "Keluarga Besar Ibu Nama"
+  ]
+}

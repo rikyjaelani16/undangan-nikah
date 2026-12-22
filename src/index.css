@@ -2,31 +2,189 @@
 @tailwind components;
 @tailwind utilities;
 
-html { -webkit-tap-highlight-color: transparent; }
-body { @apply bg-black text-white font-sans antialiased; }
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans font-normal text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-bronze;
+  }
+}
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
-  .btn-primary { @apply btn bg-brand text-white hover:bg-red-700; }
-  .btn-light { @apply btn bg-white text-black hover:bg-neutral-200; }
-  .btn-ghost { @apply btn bg-white/10 text-white hover:bg-white/20; }
-  .btn-danger { @apply btn bg-red-900/60 text-red-100 hover:bg-red-800; }
-  .btn-sm { @apply px-2.5 py-1 text-xs; }
-  .input { @apply w-full rounded-md border border-white/10 bg-neutral-900 px-3 py-2 text-sm text-white placeholder:text-neutral-500 focus:border-brand focus:outline-none; }
-  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted; }
-  .card { @apply rounded-xl border border-white/10 bg-panel p-4; }
-  .chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
-  .section-title { @apply mb-4 text-lg font-bold leading-5 text-white; }
+  .section {
+    @apply px-8 py-20 text-center;
+    background-image: var(--grain);
+  }
+  .eyebrow {
+    @apply text-[11px] font-normal uppercase tracking-[0.3em] text-bronze;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-olive px-7 text-sm font-normal tracking-wide text-paper transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-olive/40 px-6 text-sm font-normal tracking-wide text-olive transition-colors hover:border-olive hover:bg-olive hover:text-paper;
+  }
+  .card {
+    @apply border border-line bg-paper px-6 py-8;
+  }
+  .input {
+    @apply w-full rounded-none border-0 border-b border-[#8A8270] bg-transparent px-0 py-2 text-base text-ink placeholder:text-muted/60 focus:border-olive focus:ring-0;
+  }
+  .admin-input {
+    @apply w-full rounded-md border border-[#8A8270] bg-white/70 px-3 py-2 text-base text-ink placeholder:text-muted/60;
+  }
 }
 
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { scrollbar-width: none; }
-.gold-text {
-  background: linear-gradient(90deg, #b8860b, #ffe08a, #d4af37, #fff3c4, #b8860b);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 4s linear infinite;
+@layer utilities {
+  .texture {
+    background-image: var(--grain);
+  }
+  /* Bingkai lengkung untuk foto. */
+  .arch {
+    border-radius: 999px 999px 0 0;
+  }
+  /* Bayangan berlapis: kartu dan bingkai terasa terangkat dari kertas. */
+  .depth {
+    box-shadow:
+      0 1px 2px rgba(43, 42, 37, 0.14),
+      0 12px 22px -10px rgba(43, 42, 37, 0.32),
+      0 34px 48px -26px rgba(43, 42, 37, 0.45);
+  }
 }
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Ayunan pelan dengan perspektif, supaya bunga terasa punya ruang. */
+.float3d {
+  animation: float3d 8s ease-in-out infinite alternate;
+}
+@keyframes float3d {
+  from {
+    transform: perspective(600px) rotateX(-4deg) rotateY(-9deg) rotate(-1.5deg);
+  }
+  to {
+    transform: perspective(600px) rotateX(6deg) rotateY(9deg) rotate(1.5deg) scale(1.03);
+  }
+}
+
+/* Lapisan depan bergerak beda kecepatan saat digulir (browser yang mendukung). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parallax,
+    .parallax-slow {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+    .parallax-slow {
+      --shift: 18px;
+    }
+  }
+}
+@keyframes parallax {
+  from {
+    translate: 0 var(--shift, 34px);
+  }
+  to {
+    translate: 0 calc(var(--shift, 34px) * -1);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: perspective(900px) translateY(2.5rem) rotateX(14deg) scale(0.96);
+  transform-origin: 50% 100%;
+  transition: opacity 0.8s ease-out, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-flat {
+  transform: translateY(2.5rem);
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Sampul dibuka: tamu seolah melewati rangkaian bunga menuju isi undangan. */
+.cover {
+  perspective: 900px;
+  transition: opacity 0.7s ease 0.75s, visibility 0s linear 1.45s;
+}
+.cover-open {
+  opacity: 0;
+  visibility: hidden;
+}
+.cover-photo,
+.cover-content,
+.cover-flora-top,
+.cover-flora-bottom {
+  transition: transform 1.4s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.7s ease;
+}
+.cover-open .cover-photo {
+  transform: scale(1.3);
+}
+.cover-open .cover-content {
+  opacity: 0;
+  transform: translateZ(260px);
+}
+.cover-open .cover-flora-top {
+  transform: translate(-55%, -40%) scale(2.1) rotate(-14deg);
+}
+.cover-open .cover-flora-bottom {
+  transform: translate(55%, 40%) scale(2.1) rotate(-14deg);
+}
+
+/* Kelopak jatuh: jalur jatuh di pembungkus, putaran 3D di gambarnya. */
+.petal {
+  animation: petal-fall linear infinite;
+}
+.petal img {
+  animation: petal-spin ease-in-out infinite alternate;
+}
+@keyframes petal-fall {
+  from {
+    transform: translate3d(0, -8vh, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 108vh, 0);
+  }
+}
+@keyframes petal-spin {
+  from {
+    transform: perspective(300px) rotateX(-55deg) rotateY(-30deg) rotate(-40deg);
+  }
+  to {
+    transform: perspective(300px) rotateX(65deg) rotateY(150deg) rotate(80deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
+}
+
+/* Safari 15 ke bawah belum mengenal overflow: clip; tanpa ini halaman bisa digeser ke samping. */
+@supports not (overflow: clip) {
+  .overflow-clip {
+    overflow: hidden;
+  }
+}

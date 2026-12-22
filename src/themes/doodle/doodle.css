@@ -1,0 +1,73 @@
+/* Desain 2: kertas krem, marun, zaitun, huruf tulisan tangan. */
+.doodle,
+.doodle h1,
+.doodle h2,
+.doodle h3,
+.doodle input,
+.doodle select,
+.doodle textarea,
+.doodle button {
+  font-family: 'Gaegu', 'Comic Sans MS', cursive;
+}
+.doodle {
+  color: #2b2a25;
+  font-size: 1.125rem;
+}
+/* Desain ini cukup memudar naik, tanpa putaran 3D. */
+.doodle .reveal {
+  transform: translateY(1.5rem);
+}
+.doodle .reveal-in {
+  transform: none;
+}
+.doodle section[id] {
+  scroll-margin-top: 1rem;
+}
+.doodle :focus-visible {
+  outline-color: #5e6624;
+}
+
+/* Tombol pil. */
+.doodle .d-btn,
+.doodle .d-btn-olive,
+.doodle .d-btn-outline {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  padding: 0 1.75rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 14px -8px rgba(43, 42, 37, 0.45);
+  transition: transform 0.15s ease;
+}
+.doodle .d-btn:active,
+.doodle .d-btn-olive:active,
+.doodle .d-btn-outline:active {
+  transform: scale(0.97);
+}
+.doodle .d-btn {
+  background: #8b3a44;
+  color: #f1ecd9;
+}
+.doodle .d-btn-olive {
+  background: #5e6624;
+  color: #f1ecd9;
+}
+.doodle .d-btn-outline {
+  background: #fffdf8;
+  border-color: #8b3a44;
+  color: #8b3a44;
+}
+
+/* Bingkai coretan. border-image menjaga sudutnya tetap utuh berapa pun tinggi isinya. */
+.doodle .d-wavy {
+  border: 34px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Cpath d='M26 24C58 8 98 30 150 20C200 10 238 30 274 18C292 26 284 50 280 72C272 100 292 122 282 150C290 174 276 188 258 182C220 170 190 194 150 182C108 170 78 194 44 178C24 184 10 172 18 150C30 120 8 100 20 72C12 48 10 30 26 24Z' fill='none' stroke='%238B3A44' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E") 46 / 46px stretch;
+}
+.doodle .d-ticket {
+  border: 36px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'%3E%3Cpath d='M44 12C110 7 190 17 256 11C256 32 268 46 290 46C284 150 292 260 286 354C268 354 256 368 256 388C190 382 110 393 44 387C44 368 32 356 12 356C18 250 8 150 14 46C34 46 46 32 44 12Z' fill='none' stroke='%238B3A44' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E") 56 / 56px stretch;
+}

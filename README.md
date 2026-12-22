@@ -1,93 +1,187 @@
-# NIKAHFIX v2 — Undangan Pernikahan + Admin + QR Check-in + Layar TV + WA Blast aman
+# NIKAHFIX
 
-Undangan digital bertema "streaming" (React + Vite + Tailwind + Supabase) yang sekarang dilengkapi:
+**NIKAHFIX** adalah website undangan pernikahan bergaya editorial yang tenang dan elegan: sampul dengan nama tamu, kutipan ayat, profil mempelai, hitung mundur, cerita, jadwal acara dan lokasi, saran busana, galeri, hadiah, ucapan beserta konfirmasi kehadiran, dan penutup. Proyek ini dibangun dengan **React** dan **Vite**, ditata dengan **TailwindCSS**, dan memakai **Supabase** untuk menyimpan ucapan.
 
-| Fitur | Halaman |
-|---|---|
-| Undangan personal per tamu (nama, kategori, RSVP, e-ticket QR, amplop digital, ucapan, musik, hitung mundur) | `/i/KODE` |
-| Undangan umum (format lama tetap jalan) | `/` atau `/?to=Nama+Tamu` |
-| Panel admin: dashboard, tamu (+impor/ekspor CSV), kategori, konten, RSVP & ucapan | `/admin` |
-| Scanner QR check-in (kamera HP/laptop) + pencarian manual + tamu walk-in | `/admin/scan` |
-| Layar TV sambutan tamu, gaya beda per kategori, bisa difilter | `/tv`, `/tv?cat=vip,keluarga` |
-| WA Blast anti-banned (manual dibantu / otomatis via Fonnte) | `/admin/blast` |
+## Dua Halaman Terpisah
+
+| Alamat | Untuk | Isi |
+| --- | --- | --- |
+| `/` | Tamu | Undangan. |
+| `/admin` | Pengelola (wajib login) | Daftar tamu dan tautan WhatsApp, ucapan dan RSVP, serta edit isi undangan. |
+
+Cara membuat akun admin ada di bagian [Halaman Admin](#halaman-admin).
+
+## Dua Pilihan Desain
+
+Isinya sama, tampilannya berbeda. Pilih di `/admin` tab **Isi Undangan > Desain undangan**, lalu **Simpan** (tanpa admin: ubah `tema` di `config.json`).
+
+| `tema` | Tampilan | Pratinjau tanpa menyimpan |
+| --- | --- | --- |
+| `bunga` | Elegan dengan bunga 3D | `/?tema=bunga` |
+| `doodle` | Coretan tangan, krem dan marun | `/?tema=doodle` |
+
+Desain doodle punya dua foto opsional, `foto_doodle_sampul` dan `foto_doodle_utama`. PNG tanpa latar tampil seperti stiker; bila kosong dipakai foto sampul.
+
+## Demo
+
+[NIKAHFIX - Demo](https://nikahfix-v01.vercel.app/) (bisa jadi masih menampilkan versi desain sebelumnya sampai di-deploy ulang).
+
+## Nama Tamu di Tautan
+
+Tambahkan parameter `?to=` agar nama tamu muncul di sampul undangan:
+
+[https://nikahfix-v01.vercel.app/?to=tajul+dan+gorbon](https://nikahfix-v01.vercel.app/?to=tajul+dan+gorbon)
+
+Gunakan `+` atau `%20` sebagai pengganti spasi. Karakter `&` di dalam nama harus ditulis `%26`. Nama dibatasi 60 karakter.
+
+## Teknologi yang Digunakan
+
+- **React** dan **Vite**: antarmuka dan bundler.
+- **TailwindCSS**: tata letak dan warna.
+- **Supabase**: database untuk ucapan tamu.
+- **Vercel**: hosting demo.
+
+## Instalasi
+
+1. **Clone Repository**:
+
+   `git clone https://github.com/rikyjaelani16/undangan-nikah.git`
+
+2. **Masuk ke Direktori Proyek**:
+
+   `cd undangan-nikah`
+
+3. **Instal Dependensi** (pastikan Node.js sudah terpasang):
+
+   `npm install`
+
+4. **Jalankan Proyek**:
+
+   `npm run dev`
+
+5. **Buka di Browser**:
+
+   `http://localhost:5173`
+
+Perintah lain: `npm run build` (hasil produksi di folder `dist/`), `npm run preview` (mencoba hasil build), dan `npm run lint`.
 
 ---
 
-## 1. Coba cepat (mode demo, tanpa Supabase)
+## Mengisi Data Undangan
 
-```bash
-npm install
-npm run dev
+Isi undangan bisa diubah dari halaman `/admin` (tab **Isi Undangan**) dan disimpan di Supabase. File `src/data/config.json` adalah isi awal, dan menjadi cadangan bila Supabase belum disiapkan atau tidak bisa dihubungi. Setelah Anda menyimpan dari halaman admin, isi di database yang dipakai, sehingga perubahan pada `config.json` tidak lagi terlihat. File gambar dan musik diletakkan di folder `public/`, lalu ditulis dengan path yang diawali `/` (contoh: `/images/foto.webp` untuk file `public/images/foto.webp`).
+
+| Kunci | Isi |
+| --- | --- |
+| `mempelai.wanita`, `mempelai.pria` | `panggilan`, `nama`, `foto`, `bapak`, `ibu`, `anak_ke` (contoh `Putri pertama`), dan `instagram` (nama akun tanpa `@`). Jika `foto` dikosongkan, yang tampil adalah inisial. Jika `instagram` dikosongkan, tautannya tidak tampil. |
+| `tanggal` | Tanggal pernikahan dengan format `TTTT-BB-HH`, contoh `2025-04-20`. Nama hari dihitung otomatis. |
+| `foto_sampul` | Foto utama di sampul. |
+| `musik_url` | File musik latar. Musik mulai setelah tamu membuka undangan. |
+| `pembuka` | `salam`, `ayat`, dan `sumber` ayat. |
+| `sambutan` | Daftar paragraf, satu teks per paragraf. |
+| `cerita` | Daftar bab cerita: `waktu` (teks bebas, contoh `Maret 2021`), `judul`, `isi`, `foto` (boleh kosong). |
+| `acara` | Daftar acara: `nama`, `tanggal`, `mulai`, `selesai` (format jam `08:00`). |
+| `zona_waktu` | `label` yang ditampilkan (WIB/WITA/WIT) dan `offset` (`+07:00`, `+08:00`, `+09:00`). |
+| `lokasi` | `nama`, `alamat`, `maps_url` (tombol buka peta), dan `maps_embed_url` (peta di halaman). |
+| `busana` | Saran busana tamu: `keterangan` dan daftar `warna` dalam kode hex, contoh `#3E4A38`. |
+| `turut_mengundang` | Daftar nama keluarga yang turut mengundang. |
+| `galeri` | Daftar path foto. Teks kosong `""` menampilkan bingkai pengganti. |
+| `hadiah` | `pesan` dan daftar `rekening`, masing-masing berisi `bank`, `nomor`, `atas_nama`. |
+| `hadiah.kado` | Alamat pengiriman kado: `penerima` dan `alamat`. Kosongkan jika tidak menerima kiriman. |
+| `tampilkan` | `true` atau `false` untuk bagian `sambutan`, `mempelai`, `cerita`, `acara`, `galeri`, `hadiah`, `ucapan`, `hitung_mundur`, `busana`, `turut_mengundang`. |
+
+Untuk mendapatkan `maps_embed_url`: buka lokasi di Google Maps, pilih **Share** lalu **Embed a map**, dan salin hanya isi atribut `src`. Pastikan titik di peta sama dengan alamat dan `maps_url`.
+
+**Sebelum dibagikan ke tamu**, ganti semua data contoh, terutama nomor rekening, alamat kado, lokasi, jam acara, warna busana, dan nama keluarga. Hitung mundur mengacu pada acara pertama di `acara`; setelah waktunya lewat, angka hitung mundur tidak tampil lagi. Judul serta pratinjau tautan (Open Graph) diatur terpisah di `index.html`; `og:image` perlu URL lengkap setelah di-deploy.
+
+---
+
+# Cara Integrasi Supabase di NIKAHFIX (Untuk Pemula)
+
+NIKAHFIX menggunakan **Supabase** untuk menyimpan ucapan tamu. Pengaturannya mudah dan tidak memerlukan kemampuan memprogram.
+
+## Langkah 1: Buat Proyek Supabase
+
+1. Kunjungi [Supabase.com](https://supabase.com) lalu daftar atau login.
+2. Klik tombol **"New Project"**.
+3. Pilih Organisasi dan beri nama proyek Anda (misalnya: `Undangan Nikah Ku`).
+4. Buat **Database Password** (simpan baik-baik atau gunakan tombol _Generate a password_).
+5. Pilih Region (disarankan "Singapore" agar lebih cepat).
+6. Klik **"Create New Project"** dan tunggu sampai proyek siap.
+
+## Langkah 2: Buat Tabel Supabase Otomatis
+
+Kita perlu tempat menyimpan pesan tamu (namanya _Table_). Script-nya sudah disiapkan.
+
+1. Di Dashboard Supabase, pilih **"SQL Editor"** (ikon `< >`) di menu kiri.
+2. Klik tombol **"New Query"**.
+3. Buka file `setup_supabase.sql` di folder proyek ini, lalu salin seluruh isinya.
+4. Tempel ke layar "SQL Editor".
+5. Klik tombol **"Run"** (atau tekan `Ctrl` + `Enter`).
+6. Jika muncul pesan "Success", tabel Anda sudah siap.
+
+_(Script ini membuat tabel `nikahfix` dan mengizinkan semua pengunjung membaca serta mengirim ucapan.)_
+
+### Konfirmasi Kehadiran
+
+Pilihan kehadiran disimpan di kolom `attendance`. Jika tabel Anda dibuat sebelum fitur ini ada, **jalankan ulang seluruh isi `setup_supabase.sql`** di SQL Editor. Script aman dijalankan berulang kali dan data ucapan lama tidak dihapus. Selama script belum dijalankan ulang, pilihan kehadiran tamu tidak tersimpan.
+
+## Langkah 3: Sambungkan NIKAHFIX dengan Supabase
+
+1. Di Dashboard Supabase, masuk ke **"Project Settings"** (ikon roda gigi), lalu menu **"API"**.
+2. Di folder proyek, salin file `.env.example` menjadi file baru bernama **`.env`**.
+3. Isi file `.env` dengan data dari Supabase:
+
+```env
+VITE_SUPABASE_URL=isi dengan "Project URL"
+VITE_SUPABASE_ANON_KEY=isi dengan key "anon" / "public"
+VITE_APP_TABLE_NAME=nikahfix
 ```
 
-Buka `http://localhost:5173/admin`, password **admin**. Semua data tersimpan di browser itu saja (cocok untuk mencoba; layar TV & scanner hanya tersambung bila dibuka di browser yang sama).
+4. Hentikan lalu jalankan ulang `npm run dev` agar nilai baru terbaca.
 
-## 2. Pasang untuk acara sungguhan (Supabase + Vercel, gratis)
+Jangan pernah memakai key `service_role` di sini, karena isi `.env` yang diawali `VITE_` ikut terkirim ke browser. Jika `.env` belum diisi, bagian ucapan tidak ditampilkan.
 
-1. **Buat project** di [supabase.com](https://supabase.com) (region Singapore).
-2. **SQL Editor → New query →** tempel isi `supabase/schema.sql` → **Run**.
-3. **Authentication → Users → Add user**: buat akun admin (email + password). Buat juga akun untuk penerima tamu bila perlu.
-4. Daftarkan email-email itu sebagai staff (SQL Editor):
-   ```sql
-   insert into public.staff (email) values ('emailanda@gmail.com'), ('penerimatamu@gmail.com');
-   ```
-5. **Authentication → Sign In / Providers → Email**: matikan *Allow new users to sign up* (agar orang lain tidak bisa daftar).
-6. Salin `.env.example` menjadi `.env`, isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` (Project Settings → API), serta `VITE_PUBLIC_SITE_URL` (alamat website Anda).
-7. Deploy ke **Vercel**: import repo, isi 3 environment variable yang sama, Deploy. `vercel.json` sudah mengatur routing.
-8. Buka `/admin`, login, lalu isi **Konten** (mempelai, jadwal, foto) dan **Tamu**.
+Saat deploy (misalnya di Vercel), masukkan tiga variabel yang sama di pengaturan **Environment Variables**.
 
-> Ucapan lama dari tabel `nikahfix` bisa dipindah, lihat komentar di akhir `schema.sql`.
+## Halaman Admin
 
-## 3. Alur hari H
+1. Jalankan seluruh isi `setup_supabase.sql` di **SQL Editor** (Langkah 2 di atas).
+2. Di Supabase, buka **Authentication > Users > Add user**, lalu isi email dan kata sandi. Centang **Auto Confirm User**.
+3. Daftarkan akun itu sebagai admin lewat **SQL Editor** (ganti emailnya):
 
-1. **Sebelum acara**: kirim link undangan personal (menu WA Blast). Tamu membuka link → isi RSVP → menyimpan e-ticket QR.
-2. **Di meja penerima tamu**: HP/laptop staff membuka `/admin/scan` → scan QR tamu → check-in tercatat (jumlah orang bisa disesuaikan). Tamu lupa QR? Cari namanya. Tamu tak terdaftar? Tombol *walk-in*.
-3. **Di TV/proyektor**: laptop yang tersambung ke TV membuka `/tv` (login staff) → tekan *Mulai Layar TV* (fullscreen + suara). Setiap check-in langsung muncul sambutan sesuai kategori:
-   - Kategori diatur di **Admin → Kategori**: warna, label badge, gaya (Emas/VIP, Merah hangat, Klasik, Minimalis), judul & pesan sambutan, durasi tampil, tampil/tidak di TV.
-   - Beberapa TV: `/tv?cat=vip` di lounge VIP, `/tv` di pintu utama, dst.
-   - Tamu yang sama di-scan lagi tidak muncul dobel (ada tombol "Tampilkan lagi di TV").
-4. QR juga bisa discan pakai kamera bawaan HP staff yang sudah login: link `/c/KODE` langsung melakukan check-in. Bila yang membuka bukan staff, ia diarahkan ke undangannya.
-
-> Kamera hanya berfungsi lewat **HTTPS** (Vercel sudah HTTPS) atau `localhost`.
-
-## 4. WA Blast tanpa diblokir
-
-WhatsApp memblokir nomor yang mengirim **banyak pesan identik, cepat, ke nomor yang tidak menyimpan kontak Anda**. Fitur ini dibuat untuk menghindari pola itu:
-
-- **Mode manual dibantu (default, paling aman)**: aplikasi menyiapkan pesan personal & membuka `wa.me`; Anda sendiri yang menekan kirim. Tombol berikutnya baru aktif setelah jeda acak selesai.
-- **Jeda acak** (default 45–120 detik) + **istirahat per batch** (default tiap 15 pesan, 10–20 menit).
-- **Batas harian** (default 50) & **jam kirim** (08:00–20:30). Nomor baru: mulai 20–30/hari.
-- **Template berganti acak + spintax** `{Halo|Hai|Assalamu'alaikum}` + variabel `{{nama}}`, `{{sapaan}}`, `{{link}}`, `{{kategori}}`, `{{pasangan}}`, `{{tanggal}}`, `{{kode}}` → tidak ada dua pesan yang identik.
-- Status per tamu (terkirim/gagal/dilewati) & riwayat, jadi bisa dilanjutkan besok tanpa dobel kirim.
-- Tips: kirim dulu ke keluarga/teman dekat, ajak tamu membalas, jangan kirim ulang ke nomor yang gagal.
-
-**Mode otomatis (opsional) via [Fonnte](https://fonnte.com)** — tetap memakai jeda/batas yang sama, berjalan selama tab admin terbuka:
-
-```bash
-npm i -g supabase
-supabase login
-supabase link --project-ref <ref-project-anda>
-supabase functions deploy wa-send
-supabase secrets set FONNTE_TOKEN=<token-device-fonnte>
+```sql
+INSERT INTO public.nikah_admins (user_id)
+SELECT id FROM auth.users WHERE email = 'email-anda@contoh.com'
+ON CONFLICT DO NOTHING;
 ```
 
-Lalu di **WA Blast → Pengaturan** pilih *Otomatis via gateway*. Token tidak pernah sampai ke browser. Catatan: gateway WA tidak resmi tetap berisiko; gunakan nomor cadangan.
+4. Buka `http://localhost:5173/admin` (atau `https://domain-anda/admin`) lalu masuk.
 
-## 5. Struktur
+Login saja tidak cukup: hanya akun yang terdaftar di `nikah_admins` yang bisa melihat daftar tamu atau mengubah data. Aturan ini ditegakkan di database (Row Level Security), bukan hanya di tampilan. Untuk keamanan tambahan, matikan pendaftaran akun baru di **Authentication > Sign In / Providers**.
 
-```
-src/
-  invitation/        halaman undangan (sections.jsx = semua bagian)
-  admin/             panel admin, scanner, WA blast
-  tv/                layar TV + kartu sambutan per kategori
-  lib/backend/       supabase.js (produksi) & local.js (mode demo)
-  lib/throttle.js    aturan anti-banned (jeda, batch, batas harian, jam)
-  lib/template.js    template + spintax
-  lib/defaultContent.js  konten bawaan
-supabase/schema.sql          tabel, RLS, fungsi, realtime, storage
-supabase/functions/wa-send   Edge Function gateway Fonnte
-```
+- **Tamu**: tambahkan tamu satu per satu atau sekaligus, salin tautan pribadinya, atau kirim lewat WhatsApp. Buka halaman admin dari alamat yang sudah di-deploy (atau isi kolom alamat situs), agar tautannya tidak mengarah ke `localhost`.
+- **Ucapan & RSVP**: lihat jumlah yang hadir dan berhalangan, sembunyikan atau hapus ucapan, dan unduh CSV.
+- **Isi Undangan**: ubah teks, tanggal, acara, rekening, dan unggah foto atau musik (maks. 10 MB per berkas). Klik **Simpan** agar tampil di undangan.
 
-Keamanan: daftar tamu **tidak bisa dibaca publik**. Tamu hanya bisa membuka datanya sendiri lewat kode undangan (fungsi `get_invitation`), mengirim RSVP & ucapan. Semua fitur admin/scan/TV dibatasi ke email di tabel `staff`.
+Judul dan pratinjau tautan di `index.html` tidak ikut berubah dari halaman admin.
 
-`npm test` menjalankan unit test aturan anti-banned, template, nomor HP & CSV.
+Rute `/admin` sudah diatur untuk Vercel (`vercel.json`) dan Netlify (`public/_redirects`). Di hosting lain, arahkan `/admin` ke `index.html`.
+
+## Struktur Proyek
+
+- `src/data/config.json` - seluruh isi undangan.
+- `src/components/sections/` - bagian-bagian halaman.
+- `src/components/ui/` - komponen kecil yang dipakai ulang.
+- `src/hooks/` - logika bersama, seperti pemutar musik.
+- `src/lib/` - klien Supabase dan format tanggal.
+- `src/App.jsx` - susunan halaman undangan.
+- `src/admin/` - halaman admin.
+- `src/themes/doodle/` - desain kedua.
+- `tools/flora/` - pembuat gambar bunga 3D.
+- `public/` - gambar, ikon, dan musik.
+- `arsip-aset/` - aset lama yang sudah tidak dipakai. Folder ini tidak ikut di-commit dan tidak ikut di-deploy. Beberapa file di dalamnya tidak tersimpan di git, jadi periksa dulu sebelum menghapus folder ini.
+- `.env` - kredensial Supabase (tidak ikut di-commit).
+- `setup_supabase.sql` - script pengaturan database.
+
+Berawal dari proyek [NIKAHFIX](https://github.com/arifintajul4/nikahfix) oleh arifintajul4.
