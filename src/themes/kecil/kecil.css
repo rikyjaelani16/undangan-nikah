@@ -1,0 +1,173 @@
+/* Desain 3: undangan foto masa kecil. Kertas krem, merah marun, hijau zaitun. */
+.kecil {
+  --kc-paper: #e7dfcc;
+  --kc-red: #9b2027;
+  --kc-wine: #74101d;
+  --kc-green: #4d6038;
+  --kc-forest: #2c5024;
+  --kc-stamp: #f4deb1;
+  color: var(--kc-green);
+  font-size: 1.0625rem;
+}
+.kecil,
+.kecil h1,
+.kecil h2,
+.kecil h3,
+.kecil button,
+.kecil input,
+.kecil select,
+.kecil textarea {
+  font-family: 'Gaegu', 'Comic Sans MS', cursive;
+  font-weight: 700;
+}
+.kecil :focus-visible {
+  outline-color: var(--kc-forest);
+}
+/* .kecil ditulis dua kali agar menang atas aturan h1-h3 di atas. */
+.kecil.kecil .kc-brush { font-family: 'Mansalva', cursive; font-weight: 400; }
+.kecil.kecil .kc-marker { font-family: 'Covered By Your Grace', cursive; font-weight: 400; letter-spacing: 0.06em; word-spacing: -0.12em; -webkit-text-stroke: 0.025em currentColor; }
+.kecil.kecil .kc-script { font-family: 'Damion', cursive; font-weight: 400; }
+.kecil.kecil .kc-pen { font-family: 'Kalam', cursive; font-weight: 700; font-style: italic; }
+
+.kecil .reveal,
+.kecil .reveal-flat {
+  transform: translateY(1rem);
+}
+.kecil .reveal-in {
+  transform: none;
+}
+
+/* Satu halaman video = kurang lebih satu layar; di layar tinggi dibatasi. */
+.kecil .kc-page {
+  display: flex;
+  min-height: min(100vh, 52rem);
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem 1.75rem;
+}
+@supports (height: 100svh) {
+  .kecil .kc-page {
+    min-height: min(100svh, 52rem);
+  }
+}
+
+/* Kata muncul satu per satu dari bawah garis. */
+.kc-word {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.3em 0.1em;
+  margin: -0.3em -0.1em;
+  max-width: 100%;
+  vertical-align: top;
+}
+.kc-word > span {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(110%);
+}
+.kc-words-in .kc-word > span {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.3s ease;
+  transition-delay: calc(var(--i) * var(--step, 90ms));
+}
+
+/* Tepi stiker foto: bayangan tajam ke segala arah mengikuti potongan foto. */
+.kc-sticker {
+  filter: drop-shadow(4px 0 0 var(--kc-wine)) drop-shadow(-4px 0 0 var(--kc-wine))
+    drop-shadow(0 4px 0 var(--kc-wine)) drop-shadow(0 -4px 0 var(--kc-wine));
+}
+.kc-sticker-white {
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff)
+    drop-shadow(0 -2px 0 #fff);
+}
+
+.kc-cover {
+  transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+}
+.kc-cover-open {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.kc-pop {
+  animation: kc-pop 0.9s ease-out both;
+}
+@keyframes kc-pop {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(10px) scale(0.7);
+  }
+}
+.kc-sway {
+  animation: kc-sway 2.4s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+@keyframes kc-sway {
+  from {
+    transform: rotate(-3.5deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}
+.kc-pulse {
+  animation: kc-pulse 1.3s ease-in-out infinite alternate;
+}
+@keyframes kc-pulse {
+  to {
+    transform: scale(0.93);
+  }
+}
+
+/* Benang digambar perlahan saat bagiannya muncul. */
+.kc-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.reveal-in .kc-draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.2s ease-in-out 0.3s;
+}
+
+/* Perangko: gigi di keempat sisi dari lingkaran sewarna kertas. */
+.kc-stamp {
+  --hole: radial-gradient(circle, var(--kc-paper) 9px, transparent 9.5px);
+  background:
+    var(--hole) left 0 top -14px / 38px 28px repeat-x,
+    var(--hole) left 0 bottom -14px / 38px 28px repeat-x,
+    var(--hole) left -14px top 0 / 28px 38px repeat-y,
+    var(--hole) right -14px top 0 / 28px 38px repeat-y,
+    var(--kc-green);
+}
+
+.kecil .kc-field {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--kc-green);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.5rem 0.125rem;
+  color: var(--kc-green);
+}
+.kecil .kc-field::placeholder {
+  color: var(--kc-green);
+  opacity: 0.65;
+}
+.kecil .kc-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--kc-green);
+  padding: 0 1.75rem;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+.kecil .kc-btn:disabled {
+  opacity: 0.6;
+}

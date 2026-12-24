@@ -11,7 +11,7 @@
 
 Cara membuat akun admin ada di bagian [Halaman Admin](#halaman-admin).
 
-## Dua Pilihan Desain
+## Tiga Pilihan Desain
 
 Isinya sama, tampilannya berbeda. Pilih di `/admin` tab **Isi Undangan > Desain undangan**, lalu **Simpan** (tanpa admin: ubah `tema` di `config.json`).
 
@@ -19,8 +19,11 @@ Isinya sama, tampilannya berbeda. Pilih di `/admin` tab **Isi Undangan > Desain 
 | --- | --- | --- |
 | `bunga` | Elegan dengan bunga 3D | `/?tema=bunga` |
 | `doodle` | Coretan tangan, krem dan marun | `/?tema=doodle` |
+| `kecil` | Foto masa kecil, pengantin coretan, pemutar musik | `/?tema=kecil` |
 
 Desain doodle punya dua foto opsional, `foto_doodle_sampul` dan `foto_doodle_utama`. PNG tanpa latar tampil seperti stiker; bila kosong dipakai foto sampul.
+
+Desain masa kecil punya tiga foto opsional: `foto_kecil_sampul` (foto berdua), `foto_kecil_pria`, dan `foto_kecil_wanita` (wajah yang ditempel di atas gambar pengantin). Paling bagus PNG tanpa latar. Bila kosong dipakai foto sampul dan foto mempelai; tanpa foto mempelai, wajahnya digambar.
 
 ## Demo
 

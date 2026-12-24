@@ -130,11 +130,10 @@ function Visibility() {
 
 function ThemeSelect() {
   const { draft, update } = useEditor();
-  const doodle = draft.tema === 'doodle';
 
   return (
     <>
-      <Field label="Desain" hint={`Pratinjau tanpa menyimpan: buka /?tema=${doodle ? 'doodle' : 'bunga'}`}>
+      <Field label="Desain" hint={`Pratinjau tanpa menyimpan: buka /?tema=${draft.tema}`}>
         <select
           className="admin-input"
           value={draft.tema}
@@ -142,9 +141,10 @@ function ThemeSelect() {
         >
           <option value="bunga">Desain 1: Bunga 3D</option>
           <option value="doodle">Desain 2: Doodle</option>
+          <option value="kecil">Desain 3: Masa Kecil</option>
         </select>
       </Field>
-      {doodle && (
+      {draft.tema === 'doodle' && (
         <>
           <PhotoInput
             path={['foto_doodle_sampul']}
@@ -155,6 +155,25 @@ function ThemeSelect() {
             path={['foto_doodle_utama']}
             label="Foto berdua (halaman utama)"
             hint="PNG tanpa latar tampil seperti stiker. Kosong: memakai foto sampul."
+          />
+        </>
+      )}
+      {draft.tema === 'kecil' && (
+        <>
+          <PhotoInput
+            path={['foto_kecil_sampul']}
+            label="Foto masa kecil berdua (sampul)"
+            hint="Paling bagus PNG tanpa latar: tampil sebagai stiker bertepi marun. Kosong: memakai foto sampul."
+          />
+          <PhotoInput
+            path={['foto_kecil_pria']}
+            label="Foto wajah mempelai pria (masa kecil)"
+            hint="Ditempel di atas gambar pengantin. PNG wajah tanpa latar paling pas. Kosong: memakai foto mempelai pria."
+          />
+          <PhotoInput
+            path={['foto_kecil_wanita']}
+            label="Foto wajah mempelai wanita (masa kecil)"
+            hint="Ditempel di atas gambar pengantin. PNG wajah tanpa latar paling pas. Kosong: memakai foto mempelai wanita."
           />
         </>
       )}
