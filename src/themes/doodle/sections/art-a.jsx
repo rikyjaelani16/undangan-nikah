@@ -1,5 +1,6 @@
 // Gambar coretan dan bingkai foto untuk sampul sampai ayat. Semuanya buatan sendiri.
-import { useEffect, useId, useState } from 'react';
+import { useId } from 'react';
+import useCutout from '../../../hooks/useCutout';
 import './a.css';
 
 const decorative = (className) => ({
@@ -79,40 +80,6 @@ export function Rings({ className = '' }) {
 // Bentuk hati dalam satuan 0..1 agar mengikuti ukuran elemen yang dipotong.
 const HEART_UNIT =
   'M0.5 1C0.24 0.83 0 0.62 0 0.33C0 0.13 0.13 0 0.27 0C0.38 0 0.46 0.07 0.5 0.18C0.54 0.07 0.62 0 0.73 0C0.87 0 1 0.13 1 0.33C1 0.62 0.76 0.83 0.5 1Z';
-
-// Foto berlatar transparan tampil sebagai stiker; foto biasa masuk ke bingkai.
-function useCutout(src) {
-  const [cutout, setCutout] = useState(false);
-
-  useEffect(() => {
-    setCutout(false);
-    if (!src) return undefined;
-    let cancelled = false;
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.onload = () => {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 32;
-        canvas.height = 32;
-        const context = canvas.getContext('2d');
-        context.drawImage(image, 0, 0, 32, 32);
-        const { data } = context.getImageData(0, 0, 32, 32);
-        let clear = 0;
-        for (let i = 3; i < data.length; i += 4) if (data[i] < 40) clear += 1;
-        if (!cancelled) setCutout(clear > 60);
-      } catch {
-        // Gambar dari domain lain tanpa izin CORS: anggap foto biasa.
-      }
-    };
-    image.src = src;
-    return () => {
-      cancelled = true;
-    };
-  }, [src]);
-
-  return cutout;
-}
 
 /** Foto sampul: di depan hati marun (stiker) atau dipotong berbentuk hati. */
 export function HeartPhoto({ src, alt }) {

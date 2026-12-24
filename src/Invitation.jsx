@@ -3,10 +3,13 @@ import App from './App';
 import { ContentContext } from './context/content';
 import useRemoteContent from './hooks/useRemoteContent';
 
-// Desain kedua hanya diunduh bila dipakai.
-const DoodleInvitation = lazy(() => import('./themes/doodle/DoodleInvitation'));
+// Desain selain bawaan hanya diunduh bila dipakai.
+const THEMES = {
+  doodle: lazy(() => import('./themes/doodle/DoodleInvitation')),
+  kecil: lazy(() => import('./themes/kecil/KecilInvitation')),
+};
 
-// ?tema=doodle atau ?tema=bunga untuk pratinjau, tanpa mengubah pilihan di admin.
+// ?tema=bunga, ?tema=doodle, atau ?tema=kecil untuk pratinjau, tanpa mengubah pilihan di admin.
 const previewTheme = new URLSearchParams(window.location.search).get('tema');
 
 const loading = (
@@ -20,7 +23,7 @@ export default function Invitation() {
 
   if (!content) return loading;
 
-  const Theme = (previewTheme || content.tema) === 'doodle' ? DoodleInvitation : App;
+  const Theme = THEMES[previewTheme || content.tema] ?? App;
 
   return (
     <ContentContext.Provider value={content}>
