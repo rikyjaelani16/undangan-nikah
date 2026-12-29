@@ -1,0 +1,101 @@
+/* Layar TV desain "Masa Kecil": kertas krem, coretan merah marun & hijau, foto wajah masa kecil. */
+.kecil.kctv {
+  font-size: 1vw;
+  color: var(--kc-green);
+  background:
+    radial-gradient(ellipse at 40% 46%, rgba(244, 239, 226, 0.9) 0%, rgba(244, 239, 226, 0) 60%),
+    radial-gradient(ellipse at 50% 50%, var(--kc-paper) 55%, #d9cfb6 100%);
+}
+
+/* Serat kertas halus. */
+.kctv .kctv-grain {
+  background-image:
+    radial-gradient(rgba(116, 16, 29, 0.06) 0.08vw, transparent 0.09vw),
+    radial-gradient(rgba(77, 96, 56, 0.05) 0.08vw, transparent 0.09vw);
+  background-position: 0 0, 0.8vw 0.8vw;
+  background-size: 1.6vw 1.6vw;
+}
+
+/* Kartu sambutan: kertas putih seperti kartu QR di undangan. */
+.kctv .kctv-card {
+  background: #fbf7ec;
+  border-radius: 1.6vw;
+  box-shadow:
+    0 1.4vw 2.4vw -1.2vw rgba(44, 80, 36, 0.35),
+    0 0 0 0.25vw rgba(255, 255, 255, 0.6);
+}
+
+/* Perangko: gigi di keempat sisi dari lingkaran sewarna kartu (versi vw dari .kc-stamp). */
+.kctv .kctv-perf {
+  --kctv-dot: radial-gradient(circle, var(--kctv-hole) 0.36vw, transparent 0.4vw);
+  background-image: var(--kctv-dot), var(--kctv-dot), var(--kctv-dot), var(--kctv-dot);
+  background-size: 1.3vw 0.9vw, 1.3vw 0.9vw, 0.9vw 1.3vw, 0.9vw 1.3vw;
+  background-position: left 0 top -0.45vw, left 0 bottom -0.45vw, left -0.45vw top 0, right -0.45vw top 0;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+/* Perangko kecil di daftar: tepi tak rata seperti digunting. */
+.kctv .kctv-stamp-sm {
+  border-radius: 0.5vw 0.2vw 0.6vw 0.25vw / 0.25vw 0.6vw 0.2vw 0.5vw;
+}
+
+/* Panel "Baru Tiba": selembar kertas bergaris. */
+.kctv .kctv-note {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 3.3vw, rgba(155, 32, 39, 0.1) 3.3vw 3.42vw),
+    rgba(244, 239, 226, 0.72);
+}
+
+.kctv .kctv-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kctv .kctv-sway {
+    animation: kc-sway 2.6s ease-in-out infinite alternate;
+    transform-origin: 50% 100%;
+  }
+  .kctv .kctv-swing {
+    animation: kctv-swing 4.5s ease-in-out infinite alternate;
+    transform-origin: 50% 0;
+  }
+  .kctv .kctv-twinkle {
+    animation: kctv-twinkle 2.6s ease-in-out infinite alternate;
+  }
+  .kctv .kctv-float {
+    animation: kctv-float 5.5s ease-in-out infinite alternate;
+  }
+  .kctv .kctv-beat {
+    animation: kc-pulse 1.3s ease-in-out infinite alternate;
+  }
+  .kctv .kctv-delay {
+    animation-delay: -1.3s;
+  }
+}
+@keyframes kctv-swing {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+@keyframes kctv-twinkle {
+  from {
+    transform: rotate(-8deg) scale(0.88);
+    opacity: 0.7;
+  }
+  to {
+    transform: rotate(8deg) scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes kctv-float {
+  from {
+    transform: translateY(-0.35vw) rotate(-3deg);
+  }
+  to {
+    transform: translateY(0.35vw) rotate(3deg);
+  }
+}

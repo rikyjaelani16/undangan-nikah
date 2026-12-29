@@ -10,11 +10,13 @@ const POLL_MS = 15000;
 const LATE_MS = 3 * 60 * 1000;
 
 /**
- * Sumber data layar TV dari Supabase: realtime INSERT nikah_checkin + polling cadangan.
- * handlers: onArrival(row, { announce }), onRecent(rows), onStatus('connecting'|'live'|'error'), onCount(n)
+ * Sumber data layar TV dari Supabase: realtime INSERT/DELETE nikah_checkin + polling cadangan.
+ * handlers: onArrival(row, { announce }), onRecent(rows), onStatus('connecting'|'live'|'error'), onCount(n),
+ *   onRemove(id): log dihapus (check-in direset atau tamu dihapus),
+ *   onSync(rows): isi terbaru daftar "baru tiba" menurut database (menggantikan daftar lama).
  * Mengembalikan fungsi untuk berhenti.
  */
-export function startSupabaseFeed({ onArrival, onRecent, onStatus, onCount }) {
+export function startSupabaseFeed({ onArrival, onRecent, onStatus, onCount, onRemove, onSync }) {
   let stopped = false;
   let channel = null;
   let retryTimer = null;
@@ -39,18 +41,51 @@ export function startSupabaseFeed({ onArrival, onRecent, onStatus, onCount }) {
     loadCount();
   };
 
+  /**
+   * Log terbaru yang tamunya masih tercatat hadir. Tamu yang check-in-nya direset
+   * (checkin_at kosong) atau sudah dihapus tidak ikut, walaupun log lamanya masih ada.
+   */
+  const loadValidRecent = async () => {
+    const { data, error } = await adminClient
+      .from(TABLE)
+      .select(COLUMNS)
+      .order('id', { ascending: false })
+      .limit(RECENT_SIZE * 5);
+    if (error) return null;
+    const rows = data.filter((row) => !row.ulang && row.tamu_id);
+    const ids = [...new Set(rows.map((row) => row.tamu_id))];
+    if (ids.length === 0) return { all: data, valid: [] };
+    const { data: present, error: guestError } = await adminClient
+      .from('nikah_tamu')
+      .select('id')
+      .in('id', ids)
+      .not('checkin_at', 'is', null);
+    if (guestError) return null;
+    const hadir = new Set(present.map((guest) => guest.id));
+    return { all: data, valid: rows.filter((row) => hadir.has(row.tamu_id)) };
+  };
+
+  // Menyamakan daftar "baru tiba" dengan database, supaya tamu yang check-in-nya direset hilang.
+  const sync = async () => {
+    const result = await loadValidRecent();
+    if (result && !stopped) onSync(result.valid);
+  };
+
+  const remove = (id) => {
+    if (stopped || !id) return;
+    onRemove(id);
+    sync();
+    loadCount();
+  };
+
   const catchUp = async () => {
     if (lastId === null) {
       // Pertama kali: isi daftar "baru tiba" tanpa memunculkan kartu.
-      const { data, error } = await adminClient
-        .from(TABLE)
-        .select(COLUMNS)
-        .order('id', { ascending: false })
-        .limit(RECENT_SIZE);
-      if (error || stopped) return;
-      data.forEach((row) => seen.add(row.id));
-      lastId = Math.max(lastId ?? 0, data[0]?.id ?? 0);
-      onRecent(data.filter((row) => !row.ulang));
+      const result = await loadValidRecent();
+      if (!result || stopped) return;
+      result.all.forEach((row) => seen.add(row.id));
+      lastId = Math.max(lastId ?? 0, result.all[0]?.id ?? 0);
+      onRecent(result.valid);
       return;
     }
     const { data, error } = await adminClient
@@ -73,6 +108,8 @@ export function startSupabaseFeed({ onArrival, onRecent, onStatus, onCount }) {
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: TABLE }, ({ new: row }) =>
         deliver(row, true)
       )
+      // Baris lama pada DELETE hanya berisi primary key (id), dan itu cukup.
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: TABLE }, ({ old }) => remove(old?.id))
       .subscribe((status) => {
         if (stopped || channel !== current) return;
         if (status === 'SUBSCRIBED') {
@@ -90,7 +127,14 @@ export function startSupabaseFeed({ onArrival, onRecent, onStatus, onCount }) {
   };
 
   subscribe();
-  const pollTimer = setInterval(catchUp, POLL_MS);
+  // Cadangan: kedatangan baru, penghapusan yang terlewat, dan jumlah hadir.
+  const pollTimer = setInterval(async () => {
+    await catchUp();
+    if (lastId !== null) {
+      sync();
+      loadCount();
+    }
+  }, POLL_MS);
 
   return () => {
     stopped = true;

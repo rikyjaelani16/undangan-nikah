@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useReducer, useState } from 'react';
+import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react';
 import useRemoteContent from '../hooks/useRemoteContent';
 import { RECENT_SIZE } from './feed';
 import { BASE_CSS, coupleNames, LEAVE_MS } from './shared';
@@ -13,6 +13,7 @@ const POINTER_IDLE_MS = 3000;
 // Tampilan TV mengikuti desain undangan; selain bunga diunduh hanya bila dipakai.
 const SKINS = {
   doodle: lazy(() => import('./skins/doodle/DoodleTv')),
+  kecil: lazy(() => import('./skins/kecil/KecilTv')),
   pasundan: lazy(() => import('./skins/pasundan/PasundanTv')),
   scrapbook: lazy(() => import('./skins/scrapbook/ScrapbookTv')),
 };
@@ -33,6 +34,15 @@ function reducer(state, action) {
     case 'next': {
       const [next = null, ...rest] = state.queue;
       return { current: next, since: action.at, leaving: false, queue: rest };
+    }
+    case 'remove': {
+      // Check-in direset: buang dari antrean; kartu yang sedang tampil langsung diganti.
+      const queue = state.queue.filter((row) => row.id !== action.id);
+      if (state.current?.id === action.id) {
+        const [next = null, ...rest] = queue;
+        return { current: next, since: action.at, leaving: false, queue: rest };
+      }
+      return queue.length === state.queue.length ? state : { ...state, queue };
     }
     default:
       return state;
@@ -132,6 +142,12 @@ export default function TvScreen({ feed }) {
   const fullscreen = useFullscreen();
   useWakeLock();
 
+  // Tamu yang masih antre belum boleh masuk daftar "baru tiba" saat daftar disamakan.
+  const queueRef = useRef(state.queue);
+  useEffect(() => {
+    queueRef.current = state.queue;
+  }, [state.queue]);
+
   useEffect(
     () =>
       feed({
@@ -141,6 +157,14 @@ export default function TvScreen({ feed }) {
           else setRecent((list) => mergeRecent(list, [row]));
         },
         onRecent: (rows) => setRecent((list) => mergeRecent(list, rows)),
+        onRemove: (id) => {
+          dispatch({ type: 'remove', id, at: Date.now() });
+          setRecent((list) => list.filter((row) => row.id !== id));
+        },
+        onSync: (rows) => {
+          const waiting = new Set(queueRef.current.map((row) => row.id));
+          setRecent(mergeRecent([], rows.filter((row) => !waiting.has(row.id))));
+        },
         onStatus: setStatus,
         onCount: setCount,
       }),

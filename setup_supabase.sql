@@ -326,7 +326,27 @@ $$;
 REVOKE ALL ON FUNCTION public.nikah_checkin(TEXT, BOOLEAN) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.nikah_checkin(TEXT, BOOLEAN) TO authenticated;
 
--- Realtime untuk layar TV.
+-- Reset check-in (checkin_at dikosongkan) juga menghapus log kedatangan tamu itu,
+-- sehingga tamu hilang dari daftar "Baru Tiba" di layar TV.
+CREATE OR REPLACE FUNCTION public.nikah_tamu_reset_checkin()
+RETURNS TRIGGER
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
+AS $$
+BEGIN
+  DELETE FROM public.nikah_checkin WHERE tamu_id = NEW.id;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.nikah_tamu_reset_checkin() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS nikah_tamu_reset_checkin ON public.nikah_tamu;
+CREATE TRIGGER nikah_tamu_reset_checkin
+AFTER UPDATE OF checkin_at ON public.nikah_tamu
+FOR EACH ROW
+WHEN (OLD.checkin_at IS NOT NULL AND NEW.checkin_at IS NULL)
+EXECUTE FUNCTION public.nikah_tamu_reset_checkin();
+
+-- Realtime untuk layar TV (INSERT = tamu tiba, DELETE = check-in direset/tamu dihapus).
 DO $$
 BEGIN
   ALTER PUBLICATION supabase_realtime ADD TABLE public.nikah_checkin;

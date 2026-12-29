@@ -530,7 +530,14 @@ export default function GuestsPanel() {
     if (!sure) return;
     setNotice(null);
     if (await updateGuest(guest.id, { checkin_at: null })) {
-      setNotice({ tone: 'success', text: `Check-in ${guest.nama} dibatalkan.` });
+      // Hapus juga log kedatangannya, supaya tamu hilang dari daftar "Baru Tiba" di layar TV.
+      // (Database juga melakukannya lewat trigger; ini pengaman bila SQL lama masih terpasang.)
+      const { error } = await adminClient.from('nikah_checkin').delete().eq('tamu_id', guest.id);
+      setNotice(
+        error
+          ? { tone: 'error', text: `Check-in ${guest.nama} dibatalkan, tetapi log layar TV gagal dihapus: ${explainError(error)}` }
+          : { tone: 'success', text: `Check-in ${guest.nama} dibatalkan dan dihapus dari layar TV.` }
+      );
     }
   };
 
