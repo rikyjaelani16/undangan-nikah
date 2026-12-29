@@ -57,5 +57,5 @@ export default function useMusic(src) {
     else audio.pause();
   }, []);
 
-  return { isPlaying, play, toggle };
+  return { isPlaying, play, toggle, audioRef };
 }

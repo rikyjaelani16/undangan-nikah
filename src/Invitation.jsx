@@ -6,6 +6,7 @@ import useRemoteContent from './hooks/useRemoteContent';
 // Desain selain bunga hanya diunduh bila dipakai. Nama tak dikenal jatuh ke bunga.
 const THEMES = {
   doodle: lazy(() => import('./themes/doodle/DoodleInvitation')),
+  kecil: lazy(() => import('./themes/kecil/KecilInvitation')),
   pasundan: lazy(() => import('./themes/pasundan/PasundanInvitation')),
   scrapbook: lazy(() => import('./themes/scrapbook/ScrapbookInvitation')),
 };
