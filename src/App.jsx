@@ -9,6 +9,7 @@ import Story from './components/sections/Story';
 import Countdown from './components/sections/Countdown';
 import PhotoBand from './components/sections/PhotoBand';
 import Events from './components/sections/Events';
+import GuestQr from './components/sections/GuestQr';
 import Gallery from './components/sections/Gallery';
 import Gift from './components/sections/Gift';
 import Wishes from './components/sections/Wishes';
@@ -44,6 +45,7 @@ export default function App() {
           {show.hitung_mundur && <Countdown />}
           {show.cerita && <Story />}
           {show.acara && <Events />}
+          <GuestQr />
           {show.galeri && <Gallery />}
           {show.hadiah && <Gift />}
           {show.ucapan && <Wishes defaultName={guest} />}

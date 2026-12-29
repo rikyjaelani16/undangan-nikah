@@ -10,6 +10,7 @@ import Countdown from './sections/Countdown';
 import Couple from './sections/Couple';
 import Cover from './sections/Cover';
 import Events from './sections/Events';
+import GuestQr from './sections/GuestQr';
 import Gallery from './sections/Gallery';
 import Gift from './sections/Gift';
 import Hero from './sections/Hero';
@@ -53,6 +54,7 @@ export default function DoodleInvitation() {
           {show.hitung_mundur && <Countdown />}
           {show.mempelai && <Couple />}
           {show.acara && <Events />}
+        <GuestQr />
           {show.cerita && <Story />}
           {show.galeri && <Gallery />}
           {show.ucapan && <Wishes defaultName={guest} />}

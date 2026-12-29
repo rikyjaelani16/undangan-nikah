@@ -134,7 +134,7 @@ function ThemeSelect() {
 
   return (
     <>
-      <Field label="Desain" hint={`Pratinjau tanpa menyimpan: buka /?tema=${doodle ? 'doodle' : 'bunga'}`}>
+      <Field label="Desain" hint={`Pratinjau tanpa menyimpan: buka /?tema=${draft.tema || 'bunga'}`}>
         <select
           className="admin-input"
           value={draft.tema}
@@ -142,6 +142,8 @@ function ThemeSelect() {
         >
           <option value="bunga">Desain 1: Bunga 3D</option>
           <option value="doodle">Desain 2: Doodle</option>
+          <option value="pasundan">Desain 3: Pasundan (adat Sunda)</option>
+          <option value="scrapbook">Desain 4: Scrapbook polaroid</option>
         </select>
       </Field>
       {doodle && (

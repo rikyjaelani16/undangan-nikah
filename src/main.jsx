@@ -10,13 +10,22 @@ import Invitation from './Invitation.jsx';
 
 // Halaman admin dimuat terpisah agar tamu tidak ikut mengunduhnya.
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
-const isAdmin = /^\/admin\/?$/.test(window.location.pathname);
+// Layar TV penyambutan tamu (wajib login admin), juga dimuat terpisah.
+const TvApp = lazy(() => import('./tv/TvApp.jsx'));
+const path = window.location.pathname;
+const isAdmin = /^\/admin\/?$/.test(path);
+const isTv = /^\/tv\/?$/.test(path);
+const adminLoading = <p className="p-8 text-center text-sm text-muted">Memuat…</p>;
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     {isAdmin ? (
-      <Suspense fallback={<p className="p-8 text-center text-sm text-muted">Memuat…</p>}>
+      <Suspense fallback={adminLoading}>
         <AdminApp />
+      </Suspense>
+    ) : isTv ? (
+      <Suspense fallback={adminLoading}>
+        <TvApp />
       </Suspense>
     ) : (
       <Invitation />

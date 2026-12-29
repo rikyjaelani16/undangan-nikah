@@ -1,0 +1,56 @@
+/* Layar TV desain scrapbook. Gaya tema (.scrapbook ...) dipakai ulang; di sini hanya ukuran layar lebar. */
+.sbtv {
+  font-family: 'Jost Variable', system-ui, sans-serif;
+}
+
+/* Bayangan daun lebih lebar dan lembut di layar besar. */
+.sbtv .sb-leaves {
+  filter: blur(0.5vw);
+  opacity: 0.2;
+}
+
+/* Selotip washi berukuran layar (aslinya dalam rem). */
+.sbtv .sbtv-tape {
+  width: 7.5vw;
+  height: 2vw;
+}
+.sbtv .sbtv-tape-sm {
+  width: 4.6vw;
+  height: 1.3vw;
+}
+
+/* Halaman buku catatan "Baru Tiba": kertas halus, garis margin, lubang jilid. */
+.sbtv .sbtv-note {
+  background-color: #fbf8f2;
+  background-image:
+    var(--grain),
+    linear-gradient(90deg, transparent 2.55vw, rgba(192, 96, 90, 0.35) 2.55vw, rgba(192, 96, 90, 0.35) 2.65vw, transparent 2.65vw),
+    radial-gradient(110% 70% at 100% 0%, rgba(255, 255, 255, 0.8), transparent 60%),
+    linear-gradient(180deg, #fbf8f2, #f3ece1);
+  box-shadow:
+    0 1px 2px rgba(90, 74, 66, 0.14),
+    0 1.6vw 2.6vw -1.4vw rgba(60, 45, 35, 0.5),
+    inset 0 0 0 1px rgba(185, 139, 106, 0.25);
+}
+.sbtv .sbtv-hole {
+  position: absolute;
+  left: 0.95vw;
+  width: 0.85vw;
+  height: 0.85vw;
+  border-radius: 999px;
+  background: #ddd2c4;
+  box-shadow: inset 0 0.12vw 0.2vw rgba(60, 45, 35, 0.35);
+}
+
+/* Polaroid di tali goni. */
+.sbtv .sbtv-polaroid {
+  background: #fffdf9;
+  box-shadow:
+    0 0.15vw 0.3vw rgba(60, 45, 35, 0.12),
+    0 1vw 1.6vw -0.8vw rgba(60, 45, 35, 0.5);
+}
+
+/* Label kategori: bayangan seperti tertempel. */
+.sbtv .sbtv-tag {
+  box-shadow: 0 0.7vw 1.4vw -0.7vw rgba(60, 45, 35, 0.75);
+}

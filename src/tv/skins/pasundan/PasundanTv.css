@@ -1,0 +1,53 @@
+/* Layar TV tema Pasundan. Aturan tema (.pasundan) dipakai ulang; yang khusus TV di bawah .pstv. */
+.pasundan.pstv {
+  font-size: 1vw;
+  background-color: #f3eee2;
+  color: #4a3a33;
+}
+/* .pasundan h1 menetapkan font-weight 400; nama tamu di TV sedikit lebih tebal agar terbaca dari jauh. */
+.pasundan.pstv .pstv-name {
+  font-weight: 500;
+}
+.pstv .pstv-eyebrow {
+  font-family: 'Jost Variable', system-ui, sans-serif;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Pita tumpal selebar wadah, diskalakan dengan lebar layar. */
+.pstv .pstv-band {
+  height: 1.5vw;
+  background-repeat: repeat-x;
+  background-size: 1.91vw 1.5vw;
+  background-position: center top;
+}
+
+/* Gapura berisi lanskap toile. */
+.pstv .pstv-arch {
+  border-radius: 999px 999px 1vw 1vw;
+}
+
+/* Kartu sambutan: kertas gading dengan bingkai ganda marun dan emas. */
+.pstv .pstv-card {
+  background-color: #fbf7ee;
+  box-shadow: 0 2.2vw 4vw -2.6vw rgba(74, 58, 51, 0.7);
+}
+.pstv .pstv-card-premium {
+  box-shadow:
+    0 0 0 0.25vw #c9a86a,
+    0 0 3.2vw -0.4vw rgba(201, 168, 106, 0.85),
+    0 2.4vw 4.4vw -2.4vw rgba(74, 58, 51, 0.75);
+}
+
+/* Lencana kategori: garis dalam seperti tombol undangan. */
+.pstv .pstv-badge {
+  font-family: 'Jost Variable', system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Kelopak yang jatuh di panggung; kelas ps-petal/ps-petals dari tema, durasi lebih lambat. */
+.pstv .pstv-petals .ps-petal {
+  opacity: 0.75;
+}

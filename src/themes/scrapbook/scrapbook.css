@@ -1,0 +1,207 @@
+/* Desain 3: scrapbook rustic. Kertas krem, bayangan daun tropis, polaroid & bunga kering. */
+.scrapbook {
+  --sb-ink: #2b2522;
+  --sb-body: #6b5e57;
+  --sb-brown: #b98b6a;
+  --sb-deep: #5a4a42;
+  --sb-paper: #f2ece4;
+  color: var(--sb-body);
+}
+.scrapbook h1,
+.scrapbook h2,
+.scrapbook h3,
+.scrapbook .sb-brush {
+  font-family: 'Caveat Brush', 'Caveat', cursive;
+  font-weight: 400;
+}
+.scrapbook .sb-hand {
+  font-family: 'Caveat', cursive;
+}
+.scrapbook :focus-visible {
+  outline: 2px solid #5a4a42;
+  outline-offset: 3px;
+}
+.scrapbook section[id] {
+  scroll-margin-top: 1rem;
+}
+
+/* Kertas bertekstur: serat halus + noda hangat. */
+.scrapbook .sb-paper {
+  background-color: var(--sb-paper);
+  background-image:
+    var(--grain),
+    radial-gradient(120% 60% at 10% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgba(214, 196, 176, 0.45), transparent 70%),
+    linear-gradient(180deg, #f2ece4, #ede6dc);
+}
+
+/* Kartu kertas kusut (feTurbulence + cahaya). */
+.scrapbook .sb-crumpled {
+  background-color: #f4eee6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='5' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.6'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-size: 420px 420px;
+  background-blend-mode: multiply;
+  box-shadow:
+    0 1px 2px rgba(90, 74, 66, 0.12),
+    0 18px 30px -18px rgba(90, 74, 66, 0.45),
+    inset 0 0 0 1px rgba(185, 139, 106, 0.35),
+    inset 0 0 40px rgba(185, 139, 106, 0.12);
+}
+
+/* Bingkai foto: bayangan berlapis seperti tertempel. */
+.scrapbook .sb-frame {
+  box-shadow:
+    0 0 0 6px #fffdf9,
+    0 2px 4px 6px rgba(90, 74, 66, 0.1),
+    0 22px 30px -14px rgba(60, 45, 35, 0.5);
+}
+
+/* Selotip washi bergerigi. */
+.scrapbook .sb-tape {
+  position: absolute;
+  z-index: 2;
+  width: 4.5rem;
+  height: 1.35rem;
+  opacity: 0.88;
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 100% 0, 96% 20%, 100% 40%, 95% 60%, 100% 80%, 94% 100%, 0 100%, 4% 80%, 0 60%, 5% 40%, 0 20%);
+  box-shadow: 0 1px 2px rgba(60, 45, 35, 0.15);
+}
+.scrapbook .sb-tape-kraft {
+  background: linear-gradient(180deg, rgba(222, 201, 170, 0.92), rgba(206, 182, 148, 0.92));
+}
+.scrapbook .sb-tape-stripe {
+  background: repeating-linear-gradient(-45deg, rgba(239, 226, 206, 0.95) 0 6px, rgba(201, 158, 131, 0.9) 6px 9px);
+}
+.scrapbook .sb-tape-dot {
+  background-color: rgba(236, 222, 200, 0.92);
+  background-image: radial-gradient(circle, rgba(185, 139, 106, 0.75) 1.4px, transparent 1.8px);
+  background-size: 8px 8px;
+}
+
+/* Tombol. */
+.scrapbook .sb-btn {
+  box-shadow: 0 8px 16px -10px rgba(90, 74, 66, 0.8);
+  transition: transform 0.15s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+.scrapbook .sb-btn:hover {
+  filter: brightness(1.06);
+}
+.scrapbook .sb-btn:active {
+  transform: scale(0.97);
+}
+.scrapbook .sb-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Muncul saat digulir: cukup memudar dan bergeser naik. */
+.scrapbook .reveal {
+  transform: translateY(1.75rem);
+  transition: opacity 0.9s ease-out, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.scrapbook .reveal-in {
+  transform: none;
+}
+
+/* Sampul terangkat ke atas saat dibuka. */
+.scrapbook .sb-cover {
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.6, 0, 0.3, 1), visibility 0s linear 1s;
+}
+.scrapbook .sb-cover-open {
+  opacity: 0;
+  transform: translateY(-2.5rem) scale(1.02);
+  visibility: hidden;
+}
+
+/* ---------- Animasi ---------- */
+
+/* Bayangan daun bergoyang pelan, seperti tertiup angin di balik jendela. */
+.sb-leaves {
+  filter: blur(7px);
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+  transform-origin: 30% 10%;
+  animation: sb-leaves 14s ease-in-out infinite alternate;
+}
+@keyframes sb-leaves {
+  0% {
+    transform: translate3d(-1.5%, 0, 0) rotate(-1.5deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(1%, 1%, 0) rotate(0.8deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(2%, -1%, 0) rotate(2deg) scale(1.03);
+  }
+}
+
+/* Polaroid berayun dari jepitnya. */
+.sb-swing {
+  transform-origin: 50% 0;
+  animation: sb-swing var(--sb-dur, 3.6s) ease-in-out infinite alternate;
+  animation-delay: var(--sb-delay, 0s);
+}
+@keyframes sb-swing {
+  from {
+    transform: rotate(calc(var(--sb-rot, 0deg) - 3deg));
+  }
+  to {
+    transform: rotate(calc(var(--sb-rot, 0deg) + 3deg));
+  }
+}
+
+/* Bunga kering bergoyang. */
+.sb-sway {
+  transform-origin: 50% 100%;
+  animation: sb-sway 5s ease-in-out infinite alternate;
+}
+@keyframes sb-sway {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+
+/* Tali goni bergoyang sedikit bersama polaroid. */
+.sb-string {
+  transform-origin: 50% 0;
+  animation: sb-string 3.6s ease-in-out infinite alternate;
+}
+@keyframes sb-string {
+  from {
+    transform: translateY(-1px);
+  }
+  to {
+    transform: translateY(2px);
+  }
+}
+
+.sb-float {
+  animation: sb-float 4s ease-in-out infinite alternate;
+}
+@keyframes sb-float {
+  from {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(4px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-leaves,
+  .sb-swing,
+  .sb-sway,
+  .sb-string,
+  .sb-float {
+    animation: none !important;
+  }
+  .sb-swing {
+    transform: rotate(var(--sb-rot, 0deg));
+  }
+  .scrapbook .reveal {
+    transform: none;
+  }
+}

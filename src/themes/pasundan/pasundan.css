@@ -1,0 +1,396 @@
+/* Desain Pasundan: kertas gading, marun, sage, emas bambu, huruf sambung Pinyon Script. */
+.pasundan {
+  color: #4a3a33;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.125rem;
+  font-variant-numeric: lining-nums;
+  background-color: #e6ddca;
+}
+.pasundan h1,
+.pasundan h2,
+.pasundan h3 {
+  font-weight: 400;
+}
+.pasundan .ps-script {
+  font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.pasundan .ps-eyebrow {
+  font-family: 'Jost Variable', system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  text-transform: uppercase;
+  color: #4f6b4c;
+}
+.pasundan .ps-paper {
+  background-color: #f3eee2;
+  background-image: var(--grain);
+}
+.pasundan :focus-visible {
+  outline-color: #7a2e3a;
+}
+.pasundan section[id] {
+  scroll-margin-top: 1rem;
+}
+.pasundan .reveal {
+  transform: translateY(1.75rem);
+}
+.pasundan .reveal-in {
+  transform: none;
+}
+
+/* Tombol. */
+.pasundan .ps-btn,
+.pasundan .ps-btn-outline,
+.pasundan .ps-btn-sage {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0 1.6rem;
+  font-family: 'Jost Variable', system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.pasundan .ps-btn:active,
+.pasundan .ps-btn-outline:active,
+.pasundan .ps-btn-sage:active {
+  transform: scale(0.97);
+}
+.pasundan .ps-btn:disabled {
+  opacity: 0.6;
+}
+.pasundan .ps-btn {
+  background: #7a2e3a;
+  color: #f8f1e4;
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 201, 160, 0.6),
+    inset 0 0 0 3px #7a2e3a,
+    inset 0 0 0 4px rgba(233, 201, 160, 0.35),
+    0 12px 24px -12px rgba(74, 58, 51, 0.75);
+}
+.pasundan .ps-btn:hover {
+  background: #642430;
+}
+.pasundan .ps-btn-sage {
+  background: #4f6b4c;
+  color: #f8f1e4;
+  box-shadow:
+    inset 0 0 0 1px rgba(237, 230, 207, 0.55),
+    0 10px 20px -12px rgba(74, 58, 51, 0.7);
+}
+.pasundan .ps-btn-sage:hover {
+  background: #3f573d;
+}
+.pasundan .ps-btn-outline {
+  background: rgba(251, 247, 238, 0.85);
+  color: #7a2e3a;
+  box-shadow: inset 0 0 0 1px rgba(122, 46, 58, 0.7);
+}
+.pasundan .ps-btn-outline:hover {
+  background: #7a2e3a;
+  color: #f8f1e4;
+}
+
+/* Isian formulir. */
+.pasundan .ps-field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(122, 46, 58, 0.35);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.55rem 0.1rem;
+  font-size: 1.1rem;
+  color: #4a3a33;
+}
+.pasundan .ps-field::placeholder {
+  color: rgba(74, 58, 51, 0.5);
+}
+.pasundan .ps-field:focus {
+  border-bottom-color: #7a2e3a;
+  box-shadow: 0 1px 0 #7a2e3a;
+}
+
+/* Bingkai lengkung (gapura) dengan tepi batik. */
+.pasundan .ps-arch {
+  border-radius: 999px 999px 14px 14px;
+}
+
+/* ---------- Tirai ---------- */
+.pasundan .ps-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+}
+.pasundan .ps-curtain-open {
+  pointer-events: none;
+}
+.pasundan .ps-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-size: 100% 100%, 180px 180px;
+  transition: transform 1.55s cubic-bezier(0.68, 0, 0.24, 1);
+}
+.pasundan .ps-panel-left {
+  left: 0;
+  right: 50%;
+  box-shadow: inset -10px 0 18px -10px rgba(0, 0, 0, 0.35);
+}
+.pasundan .ps-panel-right {
+  left: 50%;
+  right: 0;
+  filter: drop-shadow(-8px 0 12px rgba(40, 20, 20, 0.35));
+  transition-delay: 0.06s;
+}
+.pasundan .ps-curtain-open .ps-panel-left {
+  transform: translateX(-102%);
+}
+.pasundan .ps-curtain-open .ps-panel-right {
+  transform: translateX(calc(102% + 40px));
+}
+.pasundan .ps-medallion {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176px;
+  height: 176px;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 18px rgba(40, 20, 20, 0.4));
+  transition: opacity 0.6s ease 0.95s, transform 0.8s ease 0.95s;
+}
+.pasundan .ps-curtain-open .ps-medallion {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.82);
+  transition-delay: 0s;
+}
+
+/* ---------- Lanskap ---------- */
+.pasundan .ps-scene {
+  --mx: 0;
+  --my: 0;
+  container-type: size;
+  background: #f3eee2;
+}
+/* Layar pendek-lebar: lanskap diturunkan agar langit tetap tersisa untuk teks; kaki rumah tertutup bunga. */
+.pasundan .ps-land {
+  top: clamp(0px, calc((200cqw - 100cqh) * 0.5), 240px);
+  bottom: auto;
+}
+.pasundan .ps-layer {
+  transform: translate3d(calc(var(--mx) * var(--d, 0) * -1px), calc(var(--my) * var(--d, 0) * -0.6px), 0);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pasundan .ps-in {
+  opacity: 0;
+}
+.pasundan .ps-play .ps-in {
+  animation: ps-rise 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s) both;
+}
+.pasundan .ps-play .ps-from-top {
+  animation-name: ps-drop;
+}
+.pasundan .ps-play .ps-from-bottom {
+  --rise: 60px;
+}
+.pasundan .ps-play .ps-names {
+  animation-name: ps-ink;
+  animation-duration: 2.2s;
+}
+@keyframes ps-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 28px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes ps-drop {
+  from {
+    opacity: 0;
+    translate: 0 -48px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes ps-ink {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 12px;
+  }
+  60% {
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Cahaya lembut di belakang teks sampul, agar terbaca di atas lanskap. */
+.pasundan .ps-names,
+.pasundan .ps-guest {
+  position: relative;
+  isolation: isolate;
+}
+.pasundan .ps-names::before,
+.pasundan .ps-guest::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12% -22%;
+  background: radial-gradient(closest-side, rgba(251, 247, 238, 0.85), rgba(251, 247, 238, 0.55) 55%, rgba(251, 247, 238, 0));
+}
+.pasundan .ps-guest::before {
+  inset: -25% -18%;
+  background: radial-gradient(closest-side, rgba(251, 247, 238, 0.96), rgba(251, 247, 238, 0.85) 60%, rgba(251, 247, 238, 0));
+}
+
+/* Gerak halus. */
+.pasundan .ps-sway {
+  animation: ps-sway 7s ease-in-out infinite alternate;
+}
+.pasundan .ps-swing {
+  animation: ps-swing 5s ease-in-out infinite alternate;
+}
+@keyframes ps-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes ps-swing {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+.pasundan .ps-water path {
+  animation: ps-water 1.1s linear infinite;
+}
+@keyframes ps-water {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+.pasundan .ps-flap {
+  transform-box: fill-box;
+  transform-origin: 30% 100%;
+  animation: ps-flap 0.42s ease-in-out infinite alternate;
+}
+@keyframes ps-flap {
+  to {
+    transform: scaleY(-0.35);
+  }
+}
+.pasundan .ps-hover {
+  animation: ps-hover 5.5s ease-in-out infinite alternate;
+}
+@keyframes ps-hover {
+  from {
+    translate: -6px 4px;
+    rotate: -3deg;
+  }
+  to {
+    translate: 12px -10px;
+    rotate: 4deg;
+  }
+}
+.pasundan .ps-drift {
+  animation: ps-drift 20s ease-in-out infinite alternate;
+}
+@keyframes ps-drift {
+  from {
+    translate: -24px 6px;
+  }
+  to {
+    translate: 36px -8px;
+  }
+}
+.pasundan .ps-mist {
+  position: absolute;
+  left: -40%;
+  width: 180%;
+  height: 16%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(251, 247, 238, 0.9), rgba(251, 247, 238, 0));
+  animation: ps-mist 18s ease-in-out infinite alternate;
+}
+.pasundan .ps-mist-a {
+  top: 49%;
+}
+.pasundan .ps-mist-b {
+  top: 60%;
+  height: 12%;
+  opacity: 0.8;
+  animation-duration: 25s;
+  animation-direction: alternate-reverse;
+}
+@keyframes ps-mist {
+  from {
+    translate: -12% 0;
+  }
+  to {
+    translate: 12% 0;
+  }
+}
+.pasundan .ps-petal {
+  animation: ps-fall linear infinite;
+}
+@keyframes ps-fall {
+  from {
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), 104vh, 0) rotate(560deg);
+  }
+}
+
+/* Garis waktu cerita. */
+.pasundan .ps-timeline::before {
+  content: '';
+  position: absolute;
+  left: 1.05rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: linear-gradient(#c9a86a, #7a2e3a 50%, #c9a86a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pasundan .ps-petals {
+    display: none;
+  }
+  .pasundan .ps-in {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .pasundan .ps-sway,
+  .pasundan .ps-swing,
+  .pasundan .ps-flap,
+  .pasundan .ps-hover,
+  .pasundan .ps-drift,
+  .pasundan .ps-mist,
+  .pasundan .ps-water path {
+    animation: none !important;
+  }
+  .pasundan .ps-layer {
+    transform: none !important;
+  }
+}

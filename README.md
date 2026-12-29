@@ -11,7 +11,7 @@
 
 Cara membuat akun admin ada di bagian [Halaman Admin](#halaman-admin).
 
-## Dua Pilihan Desain
+## Empat Pilihan Desain
 
 Isinya sama, tampilannya berbeda. Pilih di `/admin` tab **Isi Undangan > Desain undangan**, lalu **Simpan** (tanpa admin: ubah `tema` di `config.json`).
 
@@ -19,6 +19,8 @@ Isinya sama, tampilannya berbeda. Pilih di `/admin` tab **Isi Undangan > Desain 
 | --- | --- | --- |
 | `bunga` | Elegan dengan bunga 3D | `/?tema=bunga` |
 | `doodle` | Coretan tangan, krem dan marun | `/?tema=doodle` |
+| `pasundan` | Adat Sunda: tirai batik mega mendung, lukisan rumah adat dan alam, marun dan hijau | `/?tema=pasundan` |
+| `scrapbook` | Kertas krem, polaroid di tali, bunga kering, huruf kuas | `/?tema=scrapbook` |
 
 Desain doodle punya dua foto opsional, `foto_doodle_sampul` dan `foto_doodle_utama`. PNG tanpa latar tampil seperti stiker; bila kosong dipakai foto sampul.
 

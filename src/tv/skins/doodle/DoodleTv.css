@@ -1,0 +1,81 @@
+/* Layar TV desain "doodle": kertas krem, coretan marun & zaitun, huruf Gaegu. */
+.doodle.ddtv {
+  color: #2b2a25;
+  font-size: 1vw;
+  background:
+    radial-gradient(ellipse at 38% 46%, rgba(255, 253, 246, 0.85) 0%, rgba(255, 253, 246, 0) 58%),
+    radial-gradient(ellipse at 50% 50%, #f1ecd9 55%, #e6ddc2 100%);
+}
+
+/* Bintik halus seperti serat kertas. */
+.ddtv .ddtv-paper {
+  background-image: radial-gradient(rgba(139, 58, 68, 0.07) 0.09vw, transparent 0.1vw);
+  background-size: 1.6vw 1.6vw;
+}
+
+/* Kartu tiket bersudut takik, sama dengan .d-ticket di undangan, tetapi berisi dan berukuran vw. */
+.ddtv .ddtv-ticket {
+  border: 2.9vw solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'%3E%3Cpath d='M44 12C110 7 190 17 256 11C256 32 268 46 290 46C284 150 292 260 286 354C268 354 256 368 256 388C190 382 110 393 44 387C44 368 32 356 12 356C18 250 8 150 14 46C34 46 46 32 44 12Z' fill='%23FFFDF6' stroke='%238B3A44' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E")
+    56 fill / 2.9vw stretch;
+  filter: drop-shadow(0 1.2vw 1.4vw rgba(43, 42, 37, 0.13));
+}
+/* Garis putus-putus di dalam tiket, seperti sobekan karcis. */
+.ddtv .ddtv-ticket-inner {
+  border: 0.14vw dashed rgba(139, 58, 68, 0.35);
+  border-radius: 1.4vw;
+}
+
+/* Stiker kategori: tepi tak rata seperti digunting tangan. */
+.ddtv .ddtv-stamp {
+  border-radius: 1.3vw 0.5vw 1.5vw 0.6vw / 0.6vw 1.5vw 0.5vw 1.3vw;
+}
+.ddtv .ddtv-stamp-sm {
+  border-radius: 0.6vw 0.25vw 0.7vw 0.3vw / 0.3vw 0.7vw 0.25vw 0.6vw;
+}
+
+.ddtv .ddtv-scroll-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, #000 86%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ddtv .ddtv-twinkle {
+    animation: ddtv-twinkle 2.8s ease-in-out infinite alternate;
+  }
+  .ddtv .ddtv-wobble {
+    animation: ddtv-wobble 5s ease-in-out infinite alternate;
+  }
+  .ddtv .ddtv-float {
+    animation: ddtv-float 6s ease-in-out infinite alternate;
+  }
+  .ddtv .ddtv-delay {
+    animation-delay: -1.7s;
+  }
+}
+@keyframes ddtv-twinkle {
+  from {
+    transform: rotate(-6deg) scale(0.9);
+    opacity: 0.75;
+  }
+  to {
+    transform: rotate(6deg) scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes ddtv-wobble {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes ddtv-float {
+  from {
+    transform: translateY(-0.4vw) rotate(-2deg);
+  }
+  to {
+    transform: translateY(0.4vw) rotate(2deg);
+  }
+}
