@@ -354,4 +354,133 @@ EXCEPTION WHEN duplicate_object THEN NULL;
 END;
 $$;
 
+-- =====================================================================
+-- FOTO BOOTH: tamu scan QR di poster, berfoto lewat HP (/booth), salinan
+-- fotonya tersimpan di album mempelai (tab "Foto Booth" di admin).
+-- Halaman booth hanya terbuka lewat QR: QR berisi kode akses (?k=...), dan
+-- database menolak unggahan tanpa kode yang berlaku.
+-- =====================================================================
+
+-- Satu baris pengaturan booth: kode akses di QR dan saklar aktif.
+CREATE TABLE IF NOT EXISTS public.nikah_booth (
+  id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  kunci TEXT NOT NULL DEFAULT substr(replace(gen_random_uuid()::text, '-', ''), 1, 12)
+    CHECK (kunci ~ '^[a-z0-9]{8,32}$'),
+  aktif BOOLEAN NOT NULL DEFAULT TRUE,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+INSERT INTO public.nikah_booth (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+ALTER TABLE public.nikah_booth ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Admin kelola booth" ON public.nikah_booth;
+CREATE POLICY "Admin kelola booth" ON public.nikah_booth
+FOR ALL TO authenticated
+USING (public.is_nikah_admin()) WITH CHECK (public.is_nikah_admin());
+
+REVOKE ALL ON public.nikah_booth FROM anon, authenticated;
+GRANT SELECT ON public.nikah_booth TO authenticated;
+GRANT UPDATE (kunci, aktif, updated_at) ON public.nikah_booth TO authenticated;
+
+-- Dipakai halaman booth (tamu) dan aturan unggah: TRUE bila kode cocok dan booth aktif.
+CREATE OR REPLACE FUNCTION public.nikah_booth_cek(p_kunci TEXT)
+RETURNS BOOLEAN
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.nikah_booth WHERE id = 1 AND aktif AND kunci = p_kunci
+  );
+$$;
+REVOKE ALL ON FUNCTION public.nikah_booth_cek(TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.nikah_booth_cek(TEXT) TO anon, authenticated;
+
+-- Bucket publik: foto bisa dibuka lewat alamatnya (nama acak 20 karakter, tidak bisa ditebak),
+-- tetapi daftar isi bucket hanya bisa dilihat admin.
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES ('booth', 'booth', TRUE, 5242880, ARRAY['image/jpeg'])
+ON CONFLICT (id) DO UPDATE SET
+  public = EXCLUDED.public,
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
+
+-- Tamu (tanpa login) hanya boleh MENAMBAH berkas <kode akses>/<id>.jpg (atau <id>-t.jpg)
+-- selama kode akses itu berlaku; tidak bisa melihat daftar, menimpa, atau menghapus.
+DROP POLICY IF EXISTS "Tamu unggah foto booth" ON storage.objects;
+CREATE POLICY "Tamu unggah foto booth"
+ON storage.objects FOR INSERT TO anon, authenticated
+WITH CHECK (
+  bucket_id = 'booth'
+  AND name ~ '^[a-z0-9]{8,32}/[a-z0-9]{20}(-t)?\.jpg$'
+  AND public.nikah_booth_cek(split_part(name, '/', 1))
+);
+
+DROP POLICY IF EXISTS "Admin kelola foto booth" ON storage.objects;
+CREATE POLICY "Admin kelola foto booth"
+ON storage.objects FOR ALL TO authenticated
+USING (bucket_id = 'booth' AND public.is_nikah_admin())
+WITH CHECK (bucket_id = 'booth' AND public.is_nikah_admin());
+
+CREATE TABLE IF NOT EXISTS public.nikah_foto (
+  id TEXT PRIMARY KEY CHECK (id ~ '^[a-z0-9]{20}$'),
+  nama TEXT CHECK (char_length(nama) <= 60),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+-- Folder = kode akses yang dipakai saat foto diunggah.
+ALTER TABLE public.nikah_foto ADD COLUMN IF NOT EXISTS folder TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.nikah_foto ADD COLUMN IF NOT EXISTS jumlah SMALLINT NOT NULL DEFAULT 1;
+ALTER TABLE public.nikah_foto ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Admin lihat foto booth" ON public.nikah_foto;
+CREATE POLICY "Admin lihat foto booth" ON public.nikah_foto
+FOR SELECT TO authenticated USING (public.is_nikah_admin());
+
+DROP POLICY IF EXISTS "Admin hapus foto booth" ON public.nikah_foto;
+CREATE POLICY "Admin hapus foto booth" ON public.nikah_foto
+FOR DELETE TO authenticated USING (public.is_nikah_admin());
+
+REVOKE ALL ON public.nikah_foto FROM anon, authenticated;
+GRANT SELECT, DELETE ON public.nikah_foto TO authenticated;
+
+-- Mencatat foto yang sudah terunggah. Tamu tidak bisa menulis tabel langsung; fungsi ini
+-- memeriksa kode akses dan memastikan berkasnya memang ada di bucket.
+DROP FUNCTION IF EXISTS public.nikah_foto_simpan(TEXT, TEXT);
+CREATE OR REPLACE FUNCTION public.nikah_foto_simpan(
+  p_kunci TEXT, p_id TEXT, p_nama TEXT DEFAULT NULL, p_jumlah INT DEFAULT 1
+)
+RETURNS VOID
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
+AS $$
+BEGIN
+  IF NOT public.nikah_booth_cek(p_kunci) THEN
+    RAISE EXCEPTION 'Kode akses booth tidak berlaku' USING ERRCODE = '42501';
+  END IF;
+  IF p_id IS NULL OR p_id !~ '^[a-z0-9]{20}$' THEN
+    RAISE EXCEPTION 'Kode foto tidak valid' USING ERRCODE = '22023';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM storage.objects
+    WHERE bucket_id = 'booth' AND name = p_kunci || '/' || p_id || '.jpg'
+  ) THEN
+    RAISE EXCEPTION 'Foto belum terunggah' USING ERRCODE = 'P0002';
+  END IF;
+  INSERT INTO public.nikah_foto (id, nama, folder, jumlah)
+  VALUES (
+    p_id,
+    NULLIF(left(btrim(regexp_replace(coalesce(p_nama, ''), '\s+', ' ', 'g')), 60), ''),
+    p_kunci,
+    CASE WHEN p_jumlah = 2 THEN 2 ELSE 1 END
+  )
+  ON CONFLICT (id) DO NOTHING;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.nikah_foto_simpan(TEXT, TEXT, TEXT, INT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.nikah_foto_simpan(TEXT, TEXT, TEXT, INT) TO anon, authenticated;
+
+-- Realtime: foto baru langsung muncul di album admin.
+DO $$
+BEGIN
+  ALTER PUBLICATION supabase_realtime ADD TABLE public.nikah_foto;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END;
+$$;
+
 NOTIFY pgrst, 'reload schema';

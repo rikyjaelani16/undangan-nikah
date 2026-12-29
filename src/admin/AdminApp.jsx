@@ -6,11 +6,13 @@ import GuestsPanel from './panels/GuestsPanel';
 import WishesPanel from './panels/WishesPanel';
 import CategoriesPanel from './panels/CategoriesPanel';
 import ScanPanel from './panels/ScanPanel';
+import BoothPanel from './panels/BoothPanel';
 
 const TABS = [
   { id: 'tamu', label: 'Tamu', Panel: GuestsPanel },
   { id: 'kategori', label: 'Kategori', Panel: CategoriesPanel },
   { id: 'scan', label: 'Scan QR', Panel: ScanPanel },
+  { id: 'booth', label: 'Foto Booth', Panel: BoothPanel },
   { id: 'ucapan', label: 'Ucapan & RSVP', Panel: WishesPanel },
   { id: 'isi', label: 'Isi Undangan', Panel: ContentPanel },
 ];

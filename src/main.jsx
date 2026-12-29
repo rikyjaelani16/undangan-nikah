@@ -12,9 +12,12 @@ import Invitation from './Invitation.jsx';
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 // Layar TV penyambutan tamu (wajib login admin), juga dimuat terpisah.
 const TvApp = lazy(() => import('./tv/TvApp.jsx'));
+// Foto booth untuk HP tamu (tanpa login), dibuka dari QR di poster booth.
+const BoothApp = lazy(() => import('./booth/BoothApp.jsx'));
 const path = window.location.pathname;
 const isAdmin = /^\/admin\/?$/.test(path);
 const isTv = /^\/tv\/?$/.test(path);
+const isBooth = /^\/booth\/?$/.test(path);
 const adminLoading = <p className="p-8 text-center text-sm text-muted">Memuat…</p>;
 
 createRoot(document.getElementById('root')).render(
@@ -26,6 +29,10 @@ createRoot(document.getElementById('root')).render(
     ) : isTv ? (
       <Suspense fallback={adminLoading}>
         <TvApp />
+      </Suspense>
+    ) : isBooth ? (
+      <Suspense fallback={adminLoading}>
+        <BoothApp />
       </Suspense>
     ) : (
       <Invitation />

@@ -8,6 +8,8 @@
 | --- | --- | --- |
 | `/` | Tamu | Undangan. |
 | `/admin` | Pengelola (wajib login) | Daftar tamu dan tautan WhatsApp, ucapan dan RSVP, serta edit isi undangan. |
+| `/tv` | Layar penyambutan (wajib login admin) | Nama tamu yang baru check-in lewat scan QR. |
+| `/booth` | Tamu, lewat QR di poster booth | Foto booth di HP: berfoto dengan bingkai undangan, simpan ke HP, salinannya masuk album mempelai. |
 
 Cara membuat akun admin ada di bagian [Halaman Admin](#halaman-admin).
 
@@ -169,9 +171,15 @@ Login saja tidak cukup: hanya akun yang terdaftar di `nikah_admins` yang bisa me
 - **Ucapan & RSVP**: lihat jumlah yang hadir dan berhalangan, sembunyikan atau hapus ucapan, dan unduh CSV.
 - **Isi Undangan**: ubah teks, tanggal, acara, rekening, dan unggah foto atau musik (maks. 10 MB per berkas). Klik **Simpan** agar tampil di undangan.
 
+- **Foto Booth**:
+  - **Akses**: halaman `/booth` hanya terbuka lewat QR di poster (QR berisi kode akses `?k=`; tanpa kode yang berlaku halaman terkunci dan database menolak unggahan). Matikan **Booth aktif** setelah acara; **Ganti kode** membuat poster lama tidak berlaku.
+  - **Desain untuk dicetak**: poster bertema berisi QR dalam ukuran A4, A3, A2, A1, X-Banner 60×160 cm, atau Roll-up 80×200 cm. **Unduh PDF** untuk dikirim ke percetakan (ukuran fisik tepat, 100–300 dpi, bleed 3 mm opsional), **Unduh JPG**, atau cetak sendiri (A4/A3).
+  - **Di HP tamu**: pilih bingkai 1 atau 2 foto, berfoto lewat kamera (dengan timer, foto kedua diambil otomatis) atau pilih dari galeri, lalu simpan fotonya (4R, 1200×1800 px). Kamera langsung hanya jalan di HTTPS; di `http` tamu tetap bisa memotret lewat kamera bawaan HP.
+  - **Album**: salinan setiap foto masuk ke tab ini: lihat, unduh satu per satu atau semua sekaligus (ZIP), dan hapus.
+
 Judul dan pratinjau tautan di `index.html` tidak ikut berubah dari halaman admin.
 
-Rute `/admin` sudah diatur untuk Vercel (`vercel.json`) dan Netlify (`public/_redirects`). Di hosting lain, arahkan `/admin` ke `index.html`.
+Rute `/admin`, `/tv`, dan `/booth` sudah diatur untuk Vercel (`vercel.json`) dan Netlify (`public/_redirects`). Di hosting lain, arahkan rute itu ke `index.html`.
 
 ## Struktur Proyek
 
